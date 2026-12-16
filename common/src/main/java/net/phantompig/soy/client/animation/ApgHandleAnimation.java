@@ -6,7 +6,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.phantompig.soy.item.ApgHandleItem;
-import net.phantompig.soy.item.FlareGunItem;
 import net.threetag.palladium.client.model.animation.PalladiumAnimation;
 
 public class ApgHandleAnimation extends PalladiumAnimation {

@@ -1,9 +1,5 @@
 package net.phantompig.soy.entity;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HeadedModel;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;

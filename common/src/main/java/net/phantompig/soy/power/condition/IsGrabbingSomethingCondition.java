@@ -1,7 +1,6 @@
 package net.phantompig.soy.power.condition;
 
 import com.google.gson.JsonObject;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.phantompig.soy.power.ability.GrabbingAbility;
 import net.threetag.palladium.condition.Condition;

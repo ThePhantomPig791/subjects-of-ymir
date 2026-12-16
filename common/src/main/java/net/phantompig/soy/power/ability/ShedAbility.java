@@ -5,7 +5,6 @@ import net.phantompig.soy.titan.armor.ArmorSystemHolder;
 import net.threetag.palladium.power.IPowerHolder;
 import net.threetag.palladium.power.ability.Ability;
 import net.threetag.palladium.power.ability.AbilityInstance;
-import net.threetag.palladium.util.property.*;
 
 public class ShedAbility extends Ability {
     @Override

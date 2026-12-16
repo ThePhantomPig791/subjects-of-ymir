@@ -1,7 +1,6 @@
 package net.phantompig.soy.item;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Position;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -18,16 +17,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.phantompig.soy.entity.FlareEntity;
-import net.phantompig.soy.entity.SoyEntities;
 import net.phantompig.soy.network.ScreenShakeMessage;
 import net.phantompig.soy.network.SoyNetwork;
-import net.phantompig.soy.particle.FlareParticleOptions;
 import net.phantompig.soy.particle.SoyParticles;
 import net.phantompig.soy.sound.SoySounds;
 import net.threetag.palladium.util.PlayerUtil;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 
 import java.util.List;
 

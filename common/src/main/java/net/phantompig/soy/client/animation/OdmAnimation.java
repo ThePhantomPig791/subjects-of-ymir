@@ -24,7 +24,6 @@ public class OdmAnimation extends PalladiumAnimation {
     private static final Vec3 LEFT_ARM_AIR_APG = new Vec3(-45, -15, -2);
     private static final Vec3 BODY_FALL = new Vec3(-75, 0, 0);
     private static final Vec3 BODY_TILT = new Vec3(0, 0, 45);
-    private static final Vec3 BODY_TILT_APG = new Vec3(0, 75, 0);
 
     public static final OdmAnimation INSTANCE = new OdmAnimation();
     public OdmAnimation() {
@@ -66,17 +65,6 @@ public class OdmAnimation extends PalladiumAnimation {
                     tilt = Math.abs(tilt);
                     tilt = 0.75 * tilt / (tilt + 1);
                     body = body.lerp(BODY_TILT.scale(tiltLeft ? -1 : 1), Easing.INCIRC.apply((float) tilt));
-
-                    // yaw tilting when using apg
-                    if (usingApgRight || usingApgLeft && (rightHook ^ leftHook)) {
-                        float progress = (float) (spd / (spd + 0.3));
-                        if (rightHook && usingApgRight && !leftHook) {
-                            body = body.lerp(BODY_TILT_APG, Easing.INCIRC.apply(progress));
-                        }
-                        if (leftHook && usingApgLeft && !rightHook) {
-                            body = body.lerp(BODY_TILT_APG.scale(-1), Easing.INCIRC.apply(progress));
-                        }
-                    }
                 }
 
 

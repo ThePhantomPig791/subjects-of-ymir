@@ -35,12 +35,10 @@ import net.phantompig.soy.item.ApgHandleItem;
 import net.phantompig.soy.item.OdmAttachableAddonArmorItem;
 import net.phantompig.soy.property.SoyProperties;
 import net.phantompig.soy.sound.SoySounds;
-import net.threetag.palladium.client.particleemitter.ParticleEmitter;
 import net.threetag.palladium.entity.BodyPart;
 import net.threetag.palladium.util.PlayerUtil;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
-import org.joml.Vector3fc;
 
 import java.util.Optional;
 import java.util.UUID;
