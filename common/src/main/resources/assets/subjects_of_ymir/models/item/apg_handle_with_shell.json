@@ -1,0 +1,6 @@
+{
+	"parent": "subjects_of_ymir:item/apg_handle_model",
+	"textures": {
+		"layer0": "subjects_of_ymir:item/apg_handle_with_shell"
+	}
+}

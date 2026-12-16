@@ -183,6 +183,32 @@
       }
     ]
   },
+  "apg_shoot": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "subjects_of_ymir:apg_shoot",
+        "attenuation_distance": 512
+      }
+    ]
+  },
+  "bullet": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "subjects_of_ymir:bullet_0",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "subjects_of_ymir:bullet_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "subjects_of_ymir:bullet_2",
+        "attenuation_distance": 128
+      }
+    ]
+  },
 
   "titan_kill": {
     "category": "player",

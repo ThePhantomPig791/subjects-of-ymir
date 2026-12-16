@@ -60,6 +60,7 @@ public class SoyItems {
     public static final RegistrySupplier<Item> ICEBURST_ENGINE = ITEMS.register("iceburst_engine", () -> new Item(new Item.Properties()));
 
     public static final RegistrySupplier<Item> BLADE_HANDLE = ITEMS.register("blade_handle", () -> new BladeHandleItem(new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> APG_HANDLE = ITEMS.register("apg_handle", () -> new ApgHandleItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistrySupplier<Item> MUSIC_DISC_YOUSEEBIGGIRL = ITEMS.register("music_disc_youseebiggirl", () -> new PalladiumRecordItem(5, SoySounds.MUSIC_DISC_YOUSEEBIGGIRL, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 359));
     public static final RegistrySupplier<Item> MUSIC_DISC_SPLINTER_WOLF = ITEMS.register("music_disc_splinter_wolf", () -> new PalladiumRecordItem(3, SoySounds.MUSIC_DISC_SPLINTER_WOLF, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 321));
@@ -70,6 +71,9 @@ public class SoyItems {
 
     public static final RegistrySupplier<Item> FLARE_GUN = ITEMS.register("flare_gun", () -> new FlareGunItem(new Item.Properties().durability(256)));
     public static final RegistrySupplier<Item> FLARE_CARTRIDGE = ITEMS.register("flare_cartridge", () -> new FlareCartridgeItem(new Item.Properties().stacksTo(16)));
+
+    public static final RegistrySupplier<Item> AP_SHELL = ITEMS.register("ap_shell", () -> new ApShellItem(new Item.Properties().stacksTo(16)));
+    public static final RegistrySupplier<Item> BULLET = ITEMS.register("bullet", () -> new Item(new Item.Properties()));
 
     public static final String[] UNIFORM_EMBLEMS = {"survey_corps", "military_police", "garrison", "cadet"};
     public static final LinkedHashMap<ResourceLocation, RegistrySupplier<Item>> UNIFORMS = new LinkedHashMap<>();
@@ -90,6 +94,8 @@ public class SoyItems {
                 }
             )
         );
+
+        public static int[] FLARE_COLORS = {11546150, 8439583, 3949738};
     }
 
     public static class ToolTiers {
@@ -160,19 +166,28 @@ public class SoyItems {
             entries.add(PACKED_IRON_BAMBOO.get());
             entries.add(IRON_BAMBOO_SWORD.get());
             entries.add(IRON_BAMBOO_DAGGER.get());
+            entries.add(BLADE.get());
             entries.add(IRON_BAMBOO_RING.get());
             entries.add(COMPRESSION_TABLE.get());
             entries.add(GAS_CANISTER.get());
             entries.add(GAS_CANISTER.get().getDefaultInstance());
             entries.add(ICEBURST_ENGINE.get());
-            entries.add(BLADE.get());
             entries.add(BLADE_HANDLE.get());
+            entries.add(APG_HANDLE.get());
             OdmComponents.initCreativeMenu(entries);
             for (RegistrySupplier<Item> s : UNIFORMS.values()) {
                 entries.add(s.get());
             }
             entries.add(FLARE_GUN.get());
             entries.add(FLARE_CARTRIDGE.get());
+            for (int color : CreativeModeTabs.FLARE_COLORS) {
+                ItemStack cartridge = FLARE_CARTRIDGE.get().getDefaultInstance();
+                if (cartridge.getItem() instanceof DyeableLeatherItem dyable) {
+                    dyable.setColor(cartridge, color);
+                    entries.add(cartridge);
+                }
+            }
+            entries.add(AP_SHELL.get());
             entries.add(MUSIC_DISC_YOUSEEBIGGIRL.get());
             entries.add(MUSIC_DISC_SPLINTER_WOLF.get());
             entries.add(MUSIC_DISC_TKT.get());

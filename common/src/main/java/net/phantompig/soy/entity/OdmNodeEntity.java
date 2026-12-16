@@ -1,6 +1,9 @@
 package net.phantompig.soy.entity;
 
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,11 +18,9 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.item.ItemStack;
@@ -30,11 +31,16 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.phantompig.soy.block.SoyBlocks;
+import net.phantompig.soy.item.ApgHandleItem;
 import net.phantompig.soy.item.OdmAttachableAddonArmorItem;
 import net.phantompig.soy.property.SoyProperties;
 import net.phantompig.soy.sound.SoySounds;
+import net.threetag.palladium.client.particleemitter.ParticleEmitter;
+import net.threetag.palladium.entity.BodyPart;
 import net.threetag.palladium.util.PlayerUtil;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -306,7 +312,20 @@ public class OdmNodeEntity extends AbstractHurtingProjectile {
 
     public Vec3 getRightOrLeftOffset(float yRot, boolean rightHand) {
         Vec3 offset = this.calculateViewVector(0, yRot); // even though it's this.calculateViewVector, the method is basically static and doesn't have anything to do with this node entity
-        offset = new Vec3(offset.z * (rightHand ? -1 : 1), 0, offset.x * (rightHand ? 1 : -1)).normalize();
+        offset = new Vec3(offset.z * (rightHand ? -1 : 1), 0, offset.x * (rightHand ? 1 : -1)).normalize(); // either points right or left of body. magnitude 1
+        boolean usingApg = this.getOwner() instanceof LivingEntity owner && owner.getItemInHand(rightHand ^ owner.getMainArm() == HumanoidArm.LEFT ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem;
+        boolean clientSideThirdPerson = this.level() instanceof ClientLevel && this.getOwner() instanceof AbstractClientPlayer clientPlayerOwner && (Minecraft.getInstance().player != clientPlayerOwner || Minecraft.getInstance().options.getCameraType() != CameraType.FIRST_PERSON);
+        if (usingApg) {
+            if (clientSideThirdPerson) {
+                AbstractClientPlayer clientPlayerOwner = ((AbstractClientPlayer) this.getOwner());
+                return BodyPart.getInWorldPosition(rightHand ? BodyPart.RIGHT_ARM : BodyPart.LEFT_ARM, new Vector3f(0, 0.65f, 0.1f), clientPlayerOwner, Minecraft.getInstance().getDeltaFrameTime()).subtract(clientPlayerOwner.getPosition(Minecraft.getInstance().getDeltaFrameTime()));
+            }
+            return offset.scale(0.3).add(0, 1.2, 0);
+        }
+        if (clientSideThirdPerson) {
+            AbstractClientPlayer clientPlayerOwner = ((AbstractClientPlayer) this.getOwner());
+            return BodyPart.getInWorldPosition(BodyPart.CHEST, new Vector3f(rightHand ^ clientPlayerOwner.getMainArm() == HumanoidArm.LEFT ? -0.2f : 0.2f, 0.7f, 0), clientPlayerOwner, Minecraft.getInstance().getDeltaFrameTime()).subtract(clientPlayerOwner.getPosition(Minecraft.getInstance().getDeltaFrameTime()));
+        }
         return offset.scale(0.15).add(0, 0.8, 0);
     }
 }

@@ -114,9 +114,12 @@
   "item.subjects_of_ymir.turbine_v2": "Turbine V2",
 
   "item.subjects_of_ymir.blade_handle": "Blade Handle",
+  "item.subjects_of_ymir.apg_handle": "Anti-Personnel Handle",
 
   "item.subjects_of_ymir.flare_gun": "Flare Gun",
   "item.subjects_of_ymir.flare_cartridge": "Flare Cartridge",
+  "item.subjects_of_ymir.ap_shell": "Anti-Personnel Shell",
+  "item.subjects_of_ymir.bullet": "Bullet",
 
   "item.subjects_of_ymir.music_disc_youseebiggirl": "Music Disc",
   "item.subjects_of_ymir.music_disc_youseebiggirl.desc": "Hiroyuki Sawano, Gemie - YouSeeBIGGIRL/T:T",
@@ -145,6 +148,7 @@
   "tooltip.subjects_of_ymir.odm_attachable.left_sheath": "§nLeft Sheath:§r %s",
   "tooltip.subjects_of_ymir.blades": "Blades: %s/%s",
 
+  "tooltip.subjects_of_ymir.ammo": "Ammunition: %s",
   "tooltip.subjects_of_ymir.flare_cartridge_color": "Flare Cartridge Color: %s",
 
   "tooltip.subjects_of_ymir.packed_iron_bamboo": "Strong from the side, but weak from the top or bottom",

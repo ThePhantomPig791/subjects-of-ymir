@@ -12,6 +12,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
@@ -27,8 +28,8 @@ public abstract class ItemStackHoldingItem extends Item {
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack itemStack = player.getItemInHand(usedHand);
-        if (this.getStack(itemStack).isEmpty()) {
-            ItemStack otherStack = player.getItemInHand(usedHand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        ItemStack otherStack = player.getItemInHand(usedHand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        if (this.canAcceptInsert(itemStack, otherStack, player)) {
             if (this.canHold.test(otherStack)) {
                 this.insertStack(itemStack, otherStack, player);
                 return InteractionResultHolder.consume(itemStack);
@@ -49,7 +50,7 @@ public abstract class ItemStackHoldingItem extends Item {
                     return true;
                 }
             } else {
-                if (this.canHold.test(other) && storedCartridge.isEmpty()) {
+                if (this.canHold.test(other) && canAcceptInsert(stack, other, player)) {
                     insertStack(stack, other, player);
                     return true;
                 }
@@ -58,9 +59,13 @@ public abstract class ItemStackHoldingItem extends Item {
         return false;
     }
 
-    private void insertStack(ItemStack gunStack, ItemStack flareStack, Player player) {
-        this.setStack(gunStack, flareStack.copyWithCount(1));
-        flareStack.shrink(1);
+    public boolean canAcceptInsert(ItemStack stack, ItemStack other, @Nullable Player player) {
+        return getStack(stack).isEmpty() || ItemEntity.areMergable(getStack(stack), other);
+    }
+
+    private void insertStack(ItemStack containerStack, ItemStack insertedStack, Player player) {
+        this.setStack(containerStack, ItemEntity.merge(insertedStack.copyWithCount(1), getStack(containerStack), 1 + getStack(containerStack).getCount()));
+        insertedStack.shrink(1);
         playInsertSound(player, 1.6f);
     }
 

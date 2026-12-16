@@ -1,0 +1,9 @@
+{
+    "replace": false,
+    "values": [
+        "#minecraft:ice",
+        "#minecraft:leaves",
+        "#c:glass_blocks",
+        "#c:glass_panes"
+    ]
+}

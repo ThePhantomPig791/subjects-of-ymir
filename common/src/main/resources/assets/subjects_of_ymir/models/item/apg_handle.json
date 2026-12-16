@@ -1,0 +1,20 @@
+{
+	"parent": "subjects_of_ymir:item/apg_handle_model",
+	"textures": {
+		"layer0": "subjects_of_ymir:item/apg_handle"
+	},
+	"overrides": [
+		{
+			"predicate": {
+				"subjects_of_ymir:apg_handle": 1
+			},
+			"model": "subjects_of_ymir:item/apg_handle_with_shell"
+		}
+	],
+	"display": {
+		"gui": {
+			"translation": [6.25, 6.25, 0],
+			"scale": [1.75, 1.75, 1.5]
+		}
+	}
+}

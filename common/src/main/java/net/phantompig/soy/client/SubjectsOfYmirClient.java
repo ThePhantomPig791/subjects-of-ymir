@@ -12,10 +12,7 @@ import net.minecraft.world.item.Items;
 import net.phantompig.soy.SubjectsOfYmir;
 import net.phantompig.soy.client.animation.*;
 import net.phantompig.soy.client.animation.modifier.TitanAttackSpeedModifier;
-import net.phantompig.soy.client.entity.FlareEntityRenderer;
-import net.phantompig.soy.client.entity.OdmNodeEntityRenderer;
-import net.phantompig.soy.client.entity.ThrownBladeEntityRenderer;
-import net.phantompig.soy.client.entity.TitanCorpseEntityRenderer;
+import net.phantompig.soy.client.entity.*;
 import net.phantompig.soy.client.model.TitanCorpseModelLayer;
 import net.phantompig.soy.client.renderer.PlayerInNapeRenderLayer;
 import net.phantompig.soy.client.renderer.LightningSphereRenderLayer;
@@ -51,6 +48,7 @@ public class SubjectsOfYmirClient {
             registry.accept(SubjectsOfYmir.rsrc("odm"), OdmAnimation.INSTANCE);
             registry.accept(SubjectsOfYmir.rsrc("nape_cover"), NapeCoverAnimation.INSTANCE);
             registry.accept(SubjectsOfYmir.rsrc("eat"), EatAnimation.INSTANCE);
+            registry.accept(SubjectsOfYmir.rsrc("apg_handle"), ApgHandleAnimation.INSTANCE);
         });
 
         EntityRendererRegistry.register(SoyEntities.TITAN_CORPSE, TitanCorpseEntityRenderer::new);
@@ -58,6 +56,7 @@ public class SubjectsOfYmirClient {
         EntityRendererRegistry.register(SoyEntities.ODM_NODE, OdmNodeEntityRenderer::new);
         EntityRendererRegistry.register(SoyEntities.FLARE, FlareEntityRenderer::new);
         EntityRendererRegistry.register(SoyEntities.THROWN_BLADE, ThrownBladeEntityRenderer::new);
+        EntityRendererRegistry.register(SoyEntities.BULLET, BulletEntityRenderer::new);
 
         ParticleProviderRegistry.register(SoyParticles.SMALL_STEAM, SmallSteamParticleType.Provider::new);
         ParticleProviderRegistry.register(SoyParticles.LARGE_STEAM, LargeSteamParticleType.Provider::new);
@@ -77,7 +76,8 @@ public class SubjectsOfYmirClient {
             else {
                 ItemStack cartridge = ((FlareGunItem) stack.getItem()).getStack(stack);
                 if (cartridge.isEmpty()) return -1;
-                return ((FlareCartridgeItem) cartridge.getItem()).getColor(cartridge);
+                if (cartridge.getItem() instanceof FlareCartridgeItem cartridgeItem) return cartridgeItem.getColor(cartridge);
+                return -1;
             }
         }, SoyItems.FLARE_GUN);
         ColorHandlerRegistry.registerItemColors((stack, i) -> i > 0 ? -1 : ((FlareCartridgeItem) stack.getItem()).getColor(stack), SoyItems.FLARE_CARTRIDGE);
@@ -102,10 +102,11 @@ public class SubjectsOfYmirClient {
     public static void setup() {
         ItemProperties.register(SoyItems.INJECTION.get(), SubjectsOfYmir.rsrc("spinal_fluid"), SubjectsOfYmirClient::getModelProgressForDataItem);
         ItemProperties.register(SoyItems.VIAL.get(), SubjectsOfYmir.rsrc("spinal_fluid"), SubjectsOfYmirClient::getModelProgressForDataItem);
-        ItemProperties.register(SoyItems.FLARE_GUN.get(), SubjectsOfYmir.rsrc("flare_gun"), (itemStack, clientLevel, livingEntity, i) -> itemStack.getItem() instanceof FlareGunItem flareGunItem && !flareGunItem.getStack(itemStack).isEmpty() ? 1 : 0);
+        ItemProperties.register(SoyItems.FLARE_GUN.get(), SubjectsOfYmir.rsrc("flare_gun"), SubjectsOfYmirClient::getDoesItemStackHoldingItemHaveItem);
         ItemProperties.register(SoyItems.BLADE_HANDLE.get(), SubjectsOfYmir.rsrc("blade"), SubjectsOfYmirClient::getBladeForHandleItem);
         ItemProperties.register(OdmComponents.ODM_ITEMS.get("blade_sheath").get(), SubjectsOfYmir.rsrc("odm_blades"), SubjectsOfYmirClient::getBladesForComponentItem);
         ItemProperties.register(OdmComponents.ODM_ITEMS.get("blade_sheath_with_canister").get(), SubjectsOfYmir.rsrc("odm_blades"), SubjectsOfYmirClient::getBladesForComponentItem);
+        ItemProperties.register(SoyItems.APG_HANDLE.get(), SubjectsOfYmir.rsrc("apg_handle"), SubjectsOfYmirClient::getDoesItemStackHoldingItemHaveItem);
 
         MenuScreens.register(SoyMenus.COMPRESSION.get(), CompressionScreen::new);
 
@@ -132,5 +133,9 @@ public class SubjectsOfYmirClient {
             return (float) component.getBladeCount(itemStack) / component.getBladeCapacity();
         }
         return 0;
+    }
+
+    private static float getDoesItemStackHoldingItemHaveItem(ItemStack itemStack, ClientLevel clientLevel, LivingEntity livingEntity, int i) {
+        return itemStack.getItem() instanceof ItemStackHoldingItem item && !item.getStack(itemStack).isEmpty() ? 1 : 0;
     }
 }

@@ -22,6 +22,8 @@ Textures and Models: Mostly sugar04k (discord) (anything that looks good and isn
 - Flare Sounds: https://www.youtube.com/watch?v=Q_vggboHDwE
 - Blade Slash Sound: https://pixabay.com/sound-effects/sword-slash-476148/
 - Titan Footsteps Sound: https://pixabay.com/sound-effects/film-special-effects-heavy-walking-footsteps-352771/
+- APG Shoot Sound: https://www.youtube.com/watch?v=8OVGoOkZRKs and https://www.youtube.com/watch?v=KBoWPXfoUdY
+- Bullet Sound: https://www.youtube.com/watch?v=d439JLiphkw
 
 - YouSeeBIGGIRL/T:T Music Disc: https://www.youtube.com/watch?v=vy63u2hKoPE
 - Splinter Wolf Music Disc: https://www.youtube.com/watch?v=p3MivL4Fyk8

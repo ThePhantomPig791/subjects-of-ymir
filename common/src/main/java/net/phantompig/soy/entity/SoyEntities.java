@@ -31,6 +31,11 @@ public class SoyEntities {
             () -> EntityType.Builder.of(ThrownBladeEntity::new, MobCategory.MISC).sized(1, 1).fireImmune().updateInterval(10).clientTrackingRange(64).build("thrown_blade")
     );
 
+    public static RegistrySupplier<EntityType<BulletEntity>> BULLET = ENTITY_TYPES.register(
+            "bullet",
+            () -> EntityType.Builder.of(BulletEntity::new, MobCategory.MISC).sized(0.0625f, 0.0625f).fireImmune().updateInterval(1).clientTrackingRange(64).build("bullet")
+    );
+
     public static void init() {
         ENTITY_TYPES.register();
 

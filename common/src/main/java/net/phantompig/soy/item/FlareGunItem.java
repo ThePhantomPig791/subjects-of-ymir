@@ -1,6 +1,7 @@
 package net.phantompig.soy.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Position;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -30,62 +31,18 @@ import org.joml.Vector3f;
 
 import java.util.List;
 
-public class FlareGunItem extends ItemStackHoldingItem {
+public class FlareGunItem extends ItemStackHoldingItem implements GunItem {
     public FlareGunItem(Properties properties) {
-        super(stack -> stack.getItem() instanceof FlareCartridgeItem, SoundEvents.ARMOR_EQUIP_IRON, properties);
+        super(stack -> stack.getItem() instanceof AmmunitionItem, SoundEvents.ARMOR_EQUIP_IRON, properties);
     }
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
         if (!(level instanceof ServerLevel)) return;
 
-        final Vec3 lookAngle = livingEntity.getLookAngle();
-        final float pitch = (float) (0.85 + 0.15 * Math.random());
-        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 512, SoySounds.FLARE_SHOOT.get(), SoundSource.PLAYERS, 2, pitch);
+        this.fire(level, stack, livingEntity, timeCharged);
 
-        ItemStack cartridgeStack = this.getStack(stack);
-        if (cartridgeStack.isEmpty()) return;
-
-        if (cartridgeStack.getItem() instanceof FlareCartridgeItem cartridgeItem && cartridgeItem.hasColor(cartridgeStack)) {
-            FlareEntity flareEntity = new FlareEntity(SoyEntities.FLARE.get(), level);
-            flareEntity.setOwner(livingEntity);
-            flareEntity.setPos(livingEntity.getEyePosition());
-            flareEntity.shootFromRotation(livingEntity,  livingEntity.isCrouching() ? livingEntity.getXRot() : -90, livingEntity.getYRot(), 0, 12, 15 - Math.min(15, 0.25f * (this.getUseDuration(stack) - timeCharged)));
-            int color = cartridgeItem.getColor(cartridgeStack);
-            flareEntity.setColor(color);
-            level.addFreshEntity(flareEntity);
-
-            Vec3 out = livingEntity.position().add(lookAngle.scale(45));
-            PlayerUtil.playSoundToAll(level, out.x, out.y, out.z, 512, SoySounds.FLARE_SCREECH.get(), SoundSource.PLAYERS, 2, pitch);
-            out = out.add(lookAngle.scale(30));
-            PlayerUtil.playSoundToAll(level, out.x, out.y, out.z, 512, SoySounds.FLARE_SCREECH.get(), SoundSource.PLAYERS, 2, pitch);
-
-            PlayerUtil.spawnParticleForAll(level,
-                    64,
-                    new FlareParticleOptions(new Vector3f((color >> 16) & 0xFF, (color >> 8) & 0xFF, (color) & 0xFF).mul(255), 0.6f),
-                    false,
-                    livingEntity.getX(),
-                    livingEntity.getEyeY(),
-                    livingEntity.getZ(),
-                    0.1f,
-                    0.05f,
-                    0.1f,
-                    0.02f,
-                    2
-            );
-
-            livingEntity.level().getEntities(null, livingEntity.getBoundingBox().inflate(32)).forEach(e -> {
-                if (e instanceof ServerPlayer p) {
-                    double strength = 10 / Math.max(Math.sqrt(livingEntity.distanceTo(p)), 1) / p.getBoundingBox().getYsize();
-                    SoyNetwork.NETWORK.sendToPlayer(p, new ScreenShakeMessage(300,(float) (2 + strength) / 60));
-                }
-            });
-        }
-
-        livingEntity.addDeltaMovement(lookAngle.scale(-0.1));
-        if (livingEntity instanceof ServerPlayer sp) {
-            sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
-        }
+        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 512, SoySounds.FLARE_SHOOT.get(), SoundSource.PLAYERS, 2, (float) (0.85 + 0.15 * Math.random()));
 
         PlayerUtil.spawnParticleForAll(level, 64, (ParticleOptions) SoyParticles.EMBER.get(), false, livingEntity.getX(), livingEntity.getEyeY(), livingEntity.getZ(), 1, 1, 1, 1.2f, 12);
         PlayerUtil.spawnParticleForAll(level,
@@ -93,7 +50,7 @@ public class FlareGunItem extends ItemStackHoldingItem {
                 ParticleTypes.LARGE_SMOKE,
                 false,
                 livingEntity.getX(),
-                livingEntity.getEyeY(),
+                livingEntity.getY() + livingEntity.getEyeHeight() * 0.8,
                 livingEntity.getZ(),
                 0.1f,
                 0.05f,
@@ -106,6 +63,28 @@ public class FlareGunItem extends ItemStackHoldingItem {
             this.setStack(stack, ItemStack.EMPTY);
             stack.hurtAndBreak(1, livingEntity, e -> e.broadcastBreakEvent(livingEntity.getUsedItemHand()));
         }
+    }
+
+    @Override
+    public void fire(Level level, ItemStack stack, LivingEntity entity, int timeCharged) {
+        ItemStack ammoStack = this.getStack(stack);
+        if (ammoStack.isEmpty()) return;
+
+        if (ammoStack.getItem() instanceof AmmunitionItem ammo) {
+            ammo.fire(entity, stack, ammoStack, ammo instanceof FlareCartridgeItem ? 12 : 1.5f, 15 - Math.min(15, 0.25f * (this.getUseDuration(stack) - timeCharged)));
+        }
+
+        final Vec3 lookAngle = entity.getLookAngle();
+        entity.addDeltaMovement(lookAngle.scale(-0.1));
+        if (entity instanceof ServerPlayer sp) {
+            sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
+        }
+        level.getEntities(null, entity.getBoundingBox().inflate(32)).forEach(e -> {
+            if (e instanceof ServerPlayer p) {
+                double strength = 4 / Math.max(Math.sqrt(entity.distanceTo(p)), 1) / p.getBoundingBox().getYsize();
+                SoyNetwork.NETWORK.sendToPlayer(p, new ScreenShakeMessage(200,(float) (2 + strength) / 60));
+            }
+        });
     }
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
@@ -121,9 +100,12 @@ public class FlareGunItem extends ItemStackHoldingItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
         super.appendHoverText(stack, level, tooltipComponents, isAdvanced);
-        ItemStack flare = this.getStack(stack);
-        if (flare.getItem() instanceof FlareCartridgeItem flareCartridgeItem) {
-            tooltipComponents.add(Component.translatable("tooltip.subjects_of_ymir.flare_cartridge_color", flareCartridgeItem.getColorString(flare)).withStyle(ChatFormatting.GRAY));
+        ItemStack ammo = this.getStack(stack);
+        if (ammo.getItem() instanceof AmmunitionItem) {
+            tooltipComponents.add(Component.translatable("tooltip.subjects_of_ymir.ammo", ammo.getDisplayName()).withStyle(ChatFormatting.GRAY));
+        }
+        if (ammo.getItem() instanceof FlareCartridgeItem flareCartridgeItem) {
+            tooltipComponents.add(Component.translatable("tooltip.subjects_of_ymir.flare_cartridge_color", flareCartridgeItem.getColorString(ammo)).withStyle(ChatFormatting.GRAY));
         }
     }
 

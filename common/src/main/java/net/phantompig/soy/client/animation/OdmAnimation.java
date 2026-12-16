@@ -2,9 +2,13 @@ package net.phantompig.soy.client.animation;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.SoyConfig;
+import net.phantompig.soy.item.ApgHandleItem;
 import net.phantompig.soy.item.OdmAttachableAddonArmorItem;
 import net.phantompig.soy.property.SoyProperties;
 import net.phantompig.soy.util.ShapeUtil;
@@ -16,8 +20,11 @@ public class OdmAnimation extends PalladiumAnimation {
     private static final Vec3 LEFT_ARM_HOLD = new Vec3(-160, 5, 10);
     private static final Vec3 RIGHT_ARM_AIR = new Vec3(10, 15, 45);
     private static final Vec3 LEFT_ARM_AIR = new Vec3(10, -15, -45);
+    private static final Vec3 RIGHT_ARM_AIR_APG = new Vec3(-45, 15, 2);
+    private static final Vec3 LEFT_ARM_AIR_APG = new Vec3(-45, -15, -2);
     private static final Vec3 BODY_FALL = new Vec3(-75, 0, 0);
     private static final Vec3 BODY_TILT = new Vec3(0, 0, 45);
+    private static final Vec3 BODY_TILT_APG = new Vec3(0, 75, 0);
 
     public static final OdmAnimation INSTANCE = new OdmAnimation();
     public OdmAnimation() {
@@ -36,8 +43,14 @@ public class OdmAnimation extends PalladiumAnimation {
         Vec3 body = Vec3.ZERO;
 
         double spd = player.getDeltaMovementLerped(partialTicks).lengthSqr();
-        if (player.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof OdmAttachableAddonArmorItem) {
+        ItemStack odmStack = player.getItemBySlot(EquipmentSlot.LEGS);
+        if (odmStack.getItem() instanceof OdmAttachableAddonArmorItem odm) {
             if (!player.isVisuallySwimming()) {
+                boolean rightHook = odm.hasShotRightHook(odmStack);
+                boolean leftHook = odm.hasShotLeftHook(odmStack);
+                boolean usingApgRight = player.getItemInHand(player.getMainArm() == HumanoidArm.RIGHT ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem;
+                boolean usingApgLeft = player.getItemInHand(player.getMainArm() == HumanoidArm.LEFT ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem;
+
                 Vec3 vert = player.getDeltaMovementLerped(partialTicks).multiply(0, 1, 0);
                 if (Math.abs(vert.y) > 0.08) {
                     float progress = (float) Math.cbrt(vert.lengthSqr());
@@ -47,12 +60,23 @@ public class OdmAnimation extends PalladiumAnimation {
                     }
                 }
 
-                double tilt = player.getDeltaMovement().dot(player.getLookAngle().cross(ShapeUtil.UP));
+                double tilt = player.getDeltaMovementLerped(partialTicks).dot(player.getLookAngle().cross(ShapeUtil.UP));
                 if (Math.abs(tilt) > 0.11) {
                     boolean tiltLeft = tilt < 0;
                     tilt = Math.abs(tilt);
                     tilt = 0.75 * tilt / (tilt + 1);
                     body = body.lerp(BODY_TILT.scale(tiltLeft ? -1 : 1), Easing.INCIRC.apply((float) tilt));
+
+                    // yaw tilting when using apg
+                    if (usingApgRight || usingApgLeft && (rightHook ^ leftHook)) {
+                        float progress = (float) (spd / (spd + 0.3));
+                        if (rightHook && usingApgRight && !leftHook) {
+                            body = body.lerp(BODY_TILT_APG, Easing.INCIRC.apply(progress));
+                        }
+                        if (leftHook && usingApgLeft && !rightHook) {
+                            body = body.lerp(BODY_TILT_APG.scale(-1), Easing.INCIRC.apply(progress));
+                        }
+                    }
                 }
 
 
@@ -60,8 +84,8 @@ public class OdmAnimation extends PalladiumAnimation {
                     float progress = (float) Math.cbrt(spd);
                     progress = 1.5f * progress / (progress + 0.5f);
                     if (progress > 0f) {
-                        rightArm = rightArm.lerp(RIGHT_ARM_AIR, Easing.INCUBIC.apply(progress));
-                        leftArm = leftArm.lerp(LEFT_ARM_AIR, Easing.INCUBIC.apply(progress));
+                        rightArm = rightArm.lerp(usingApgRight && rightHook ? RIGHT_ARM_AIR_APG : RIGHT_ARM_AIR.scale(usingApgRight ? 0.25 : 1), Easing.INCUBIC.apply(progress));
+                        leftArm = leftArm.lerp(usingApgLeft && leftHook ? LEFT_ARM_AIR_APG : LEFT_ARM_AIR.scale(usingApgLeft ? 0.25 : 1), Easing.INCUBIC.apply(progress));
                     }
                 }
             }
