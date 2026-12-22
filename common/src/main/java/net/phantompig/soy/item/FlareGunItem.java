@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,7 +29,7 @@ import java.util.List;
 
 public class FlareGunItem extends ItemStackHoldingItem implements GunItem {
     public FlareGunItem(Properties properties) {
-        super(stack -> stack.getItem() instanceof AmmunitionItem, SoundEvents.ARMOR_EQUIP_IRON, properties);
+        super(stack -> stack.getItem() instanceof FlareCartridgeItem, SoundEvents.ARMOR_EQUIP_IRON, properties);
     }
 
     @Override
@@ -54,9 +55,8 @@ public class FlareGunItem extends ItemStackHoldingItem implements GunItem {
                 5
         );
 
-        if (!(livingEntity instanceof Player player && player.getAbilities().instabuild)) {
-            this.setStack(stack, ItemStack.EMPTY);
-            stack.hurtAndBreak(1, livingEntity, e -> e.broadcastBreakEvent(livingEntity.getUsedItemHand()));
+        if (livingEntity instanceof Player player) {
+            player.awardStat(Stats.ITEM_USED.get(this));
         }
     }
 
@@ -66,20 +66,25 @@ public class FlareGunItem extends ItemStackHoldingItem implements GunItem {
         if (ammoStack.isEmpty()) return;
 
         if (ammoStack.getItem() instanceof AmmunitionItem ammo) {
-            ammo.fire(entity, stack, ammoStack, ammo instanceof FlareCartridgeItem ? 12 : 1.5f, 15 - Math.min(15, 0.25f * (this.getUseDuration(stack) - timeCharged)));
-        }
+            ItemStack newAmmo = ammo.fire(entity, stack, ammoStack, ammo instanceof FlareCartridgeItem ? 12 : 1.5f, 15 - Math.min(15, 0.25f * (this.getUseDuration(stack) - timeCharged)));
 
-        final Vec3 lookAngle = entity.getLookAngle();
-        entity.addDeltaMovement(lookAngle.scale(-0.1));
-        if (entity instanceof ServerPlayer sp) {
-            sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
-        }
-        level.getEntities(null, entity.getBoundingBox().inflate(32)).forEach(e -> {
-            if (e instanceof ServerPlayer p) {
-                double strength = 4 / Math.max(Math.sqrt(entity.distanceTo(p)), 1) / p.getBoundingBox().getYsize();
-                SoyNetwork.NETWORK.sendToPlayer(p, new ScreenShakeMessage(200,(float) (2 + strength) / 60));
+            if (!(entity instanceof Player player && player.getAbilities().instabuild)) {
+                this.setStack(stack, newAmmo);
+                stack.hurtAndBreak(1, entity, e -> e.broadcastBreakEvent(entity.getUsedItemHand()));
             }
-        });
+
+            final Vec3 lookAngle = entity.getLookAngle();
+            entity.addDeltaMovement(lookAngle.scale(-0.1));
+            if (entity instanceof ServerPlayer sp) {
+                sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
+            }
+            level.getEntities(null, entity.getBoundingBox().inflate(32)).forEach(e -> {
+                if (e instanceof ServerPlayer p) {
+                    double strength = 4 / Math.max(Math.sqrt(entity.distanceTo(p)), 1) / p.getBoundingBox().getYsize();
+                    SoyNetwork.NETWORK.sendToPlayer(p, new ScreenShakeMessage(200,(float) (2 + strength) / 60));
+                }
+            });
+        }
     }
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {

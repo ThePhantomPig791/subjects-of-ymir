@@ -120,7 +120,7 @@ public class BladeHandleItem extends ItemStackHoldingItem implements OdmHandleIt
     }
 
     public static void dropBrokenBlade(Level level, Player player, Vec3 normal, EquipmentSlot slot) {
-        Vec3 offset = getOffset(player, normal);
+        Vec3 offset = OdmHandleItem.getOffset(player, normal);
         ItemStack stack = player.getItemBySlot(slot);
         if (stack.getItem() instanceof BladeHandleItem handle && handle.getStack(stack).is(Items.IRON_NUGGET)) {
             ItemEntity entity = new ItemEntity(level, offset.x, offset.y, offset.z, handle.getStack(stack));
@@ -130,10 +130,6 @@ public class BladeHandleItem extends ItemStackHoldingItem implements OdmHandleIt
             handle.setStack(stack, Items.AIR.getDefaultInstance());
             PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 0.7f, 0.8f + 0.1f * (float) Math.random());
         }
-    }
-
-    private static Vec3 getOffset(Player player, Vec3 normal) {
-        return player.getEyePosition().add(player.getLookAngle().multiply(1, 0, 1).cross(normal).scale(0.3)).add(0, -1, 0);
     }
 
     @Override

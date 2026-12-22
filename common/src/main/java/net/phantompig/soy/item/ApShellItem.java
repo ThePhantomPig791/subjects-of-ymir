@@ -13,7 +13,7 @@ public class ApShellItem extends Item implements AmmunitionItem {
     }
 
     @Override
-    public void fire(LivingEntity livingEntity, ItemStack gun, ItemStack ammunition, float power, float inaccuracy) {
+    public ItemStack fire(LivingEntity livingEntity, ItemStack gun, ItemStack ammunition, float power, float inaccuracy) {
         Level level = livingEntity.level();
         for (int i = 0; i < 18; i++) {
             BulletEntity bulletEntity = new BulletEntity(SoyEntities.BULLET.get(), level);
@@ -21,7 +21,7 @@ public class ApShellItem extends Item implements AmmunitionItem {
             bulletEntity.setPos(livingEntity.getEyePosition());
             bulletEntity.shootFromRotation(livingEntity,  livingEntity.getXRot(), livingEntity.getYRot(), 0, power, inaccuracy + 1 + (float) (10 * Math.random() * Math.random()));
             level.addFreshEntity(bulletEntity);
-
         }
+        return SoyItems.IRON_BAMBOO.get().getDefaultInstance();
     }
 }

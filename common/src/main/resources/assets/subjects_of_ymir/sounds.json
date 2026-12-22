@@ -209,6 +209,15 @@
       }
     ]
   },
+  "apg_reload": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "subjects_of_ymir:apg_reload",
+        "attenuation_distance": 48
+      }
+    ]
+  },
 
   "titan_kill": {
     "category": "player",

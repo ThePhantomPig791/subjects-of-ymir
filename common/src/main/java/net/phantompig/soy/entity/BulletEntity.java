@@ -24,8 +24,6 @@ import net.phantompig.soy.sound.SoySounds;
 import net.threetag.palladium.util.PlayerUtil;
 import org.joml.Vector3f;
 
-import java.awt.*;
-
 public class BulletEntity extends AbstractHurtingProjectile implements ItemSupplier {
     public BulletEntity(EntityType<? extends BulletEntity> entityType, Level level) {
         super(entityType, level);
@@ -118,6 +116,10 @@ public class BulletEntity extends AbstractHurtingProjectile implements ItemSuppl
         if (!this.isNoGravity()) {
             this.addDeltaMovement(new Vec3(0, -this.getGravity(), 0));
         }
+        if (!this.level().isClientSide() && this.level().getBlockState(this.blockPosition()).is(SoyBlockTags.DESTROYED_BY_BULLETS)) {
+            this.level().destroyBlock(this.blockPosition(), true); // the bullet usually moves so fast that this doesn't get a chance to run but whatever
+        }
+        if (this.tickCount > 40) this.discard();
     }
 
     public float getGravity() {

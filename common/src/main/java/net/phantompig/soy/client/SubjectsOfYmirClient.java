@@ -102,12 +102,12 @@ public class SubjectsOfYmirClient {
     public static void setup() {
         ItemProperties.register(SoyItems.INJECTION.get(), SubjectsOfYmir.rsrc("spinal_fluid"), SubjectsOfYmirClient::getModelProgressForDataItem);
         ItemProperties.register(SoyItems.VIAL.get(), SubjectsOfYmir.rsrc("spinal_fluid"), SubjectsOfYmirClient::getModelProgressForDataItem);
-        ItemProperties.register(SoyItems.FLARE_GUN.get(), SubjectsOfYmir.rsrc("flare_gun"), SubjectsOfYmirClient::getDoesItemStackHoldingItemHaveItem);
+        ItemProperties.register(SoyItems.FLARE_GUN.get(), SubjectsOfYmir.rsrc("flare"), SubjectsOfYmirClient::getHasContainedItem);
         ItemProperties.register(SoyItems.BLADE_HANDLE.get(), SubjectsOfYmir.rsrc("blade"), SubjectsOfYmirClient::getBladeForHandleItem);
+        ItemProperties.register(SoyItems.APG_HANDLE.get(), SubjectsOfYmir.rsrc("ap_shells"), SubjectsOfYmirClient::getApShellForHandleItem);
         ItemProperties.register(OdmComponents.ODM_ITEMS.get("blade_sheath").get(), SubjectsOfYmir.rsrc("odm_blades"), SubjectsOfYmirClient::getBladesForComponentItem);
         ItemProperties.register(OdmComponents.ODM_ITEMS.get("blade_sheath_with_canister").get(), SubjectsOfYmir.rsrc("odm_blades"), SubjectsOfYmirClient::getBladesForComponentItem);
         ItemProperties.register(OdmComponents.ODM_ITEMS.get("anti_personnel_sheath").get(), SubjectsOfYmir.rsrc("odm_ap_shells"), SubjectsOfYmirClient::getApShellsForComponentItem);
-        ItemProperties.register(SoyItems.APG_HANDLE.get(), SubjectsOfYmir.rsrc("apg_handle"), SubjectsOfYmirClient::getDoesItemStackHoldingItemHaveItem);
 
         MenuScreens.register(SoyMenus.COMPRESSION.get(), CompressionScreen::new);
 
@@ -136,6 +136,14 @@ public class SubjectsOfYmirClient {
         return 0;
     }
 
+    private static float getApShellForHandleItem(ItemStack itemStack, ClientLevel clientLevel, LivingEntity livingEntity, int i) {
+        if (itemStack.getItem() instanceof ApgHandleItem item) {
+            if (item.getStack(itemStack).getItem() instanceof ApShellItem) return 1;
+            if (item.getStack(itemStack).is(SoyItems.IRON_BAMBOO.get())) return 0.5f;
+        }
+        return 0;
+    }
+
     private static float getApShellsForComponentItem(ItemStack itemStack, ClientLevel clientLevel, LivingEntity livingEntity, int i) {
         if (itemStack.getItem() instanceof OdmComponentItem component) {
             return (float) component.getApShellCount(itemStack) / component.getApShellCapacity();
@@ -143,7 +151,7 @@ public class SubjectsOfYmirClient {
         return 0;
     }
 
-    private static float getDoesItemStackHoldingItemHaveItem(ItemStack itemStack, ClientLevel clientLevel, LivingEntity livingEntity, int i) {
+    private static float getHasContainedItem(ItemStack itemStack, ClientLevel clientLevel, LivingEntity livingEntity, int i) {
         return itemStack.getItem() instanceof ItemStackHoldingItem item && !item.getStack(itemStack).isEmpty() ? 1 : 0;
     }
 }

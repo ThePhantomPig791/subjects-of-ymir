@@ -4,6 +4,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.entity.OdmNodeEntity;
 import net.phantompig.soy.odm.OdmLevelHelper;
 import net.phantompig.soy.sound.SoySounds;
@@ -12,7 +13,7 @@ import net.threetag.palladium.util.PlayerUtil;
 import java.util.UUID;
 
 public interface OdmHandleItem {
-    public default void handlePress(Player player, ItemStack itemStack, boolean rightHand) {
+    default void handlePress(Player player, ItemStack itemStack, boolean rightHand) {
         ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
         if (leggings.getItem() instanceof OdmAttachableAddonArmorItem odm) {
             UUID hook;
@@ -34,5 +35,9 @@ public interface OdmHandleItem {
             }
         }
         PlayerUtil.playSoundToAll(player.level(), player.getX(), player.getY(), player.getZ(), 16, SoySounds.CLICK.get(), SoundSource.PLAYERS, 0.6f, (float) (0.9 + 0.2 * Math.random()));
+    }
+
+    static Vec3 getOffset(Player player, Vec3 normal) {
+        return player.getEyePosition().add(player.getLookAngle().multiply(1, 0, 1).cross(normal).scale(0.3)).add(0, -1, 0);
     }
 }

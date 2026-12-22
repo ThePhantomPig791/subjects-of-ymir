@@ -1,0 +1,29 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "I": {
+            "item": "subjects_of_ymir:iron_bamboo"
+        },
+        "B": {
+            "tag": "minecraft:buttons"
+        },
+        "L": {
+            "item": "minecraft:leather"
+        },
+        "D": {
+            "item": "minecraft:dispenser"
+        },
+        "U": {
+            "item": "subjects_of_ymir:ultrahard_steel"
+        }
+    },
+    "pattern": [
+        "BUD",
+        "IB ",
+        "LI "
+    ],
+    "result": {
+        "item": "subjects_of_ymir:apg_handle"
+    }
+}

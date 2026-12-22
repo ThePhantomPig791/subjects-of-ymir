@@ -23,6 +23,7 @@ Textures and Models: Mostly sugar04k (discord) (anything that looks good and isn
 - Blade Slash Sound: https://pixabay.com/sound-effects/sword-slash-476148/
 - Titan Footsteps Sound: https://pixabay.com/sound-effects/film-special-effects-heavy-walking-footsteps-352771/
 - APG Shoot Sound: https://www.youtube.com/watch?v=8OVGoOkZRKs and https://www.youtube.com/watch?v=KBoWPXfoUdY
+- APG Reload Sound: https://www.youtube.com/watch?v=__53poQEaPo
 - Bullet Sound: https://www.youtube.com/watch?v=d439JLiphkw
 
 - YouSeeBIGGIRL/T:T Music Disc: https://www.youtube.com/watch?v=vy63u2hKoPE

@@ -6,7 +6,13 @@
 	"overrides": [
 		{
 			"predicate": {
-				"subjects_of_ymir:apg_handle": 1
+				"subjects_of_ymir:ap_shells": 0.5
+			},
+			"model": "subjects_of_ymir:item/apg_handle_with_empty_shell"
+		},
+		{
+			"predicate": {
+				"subjects_of_ymir:ap_shells": 1
 			},
 			"model": "subjects_of_ymir:item/apg_handle_with_shell"
 		}

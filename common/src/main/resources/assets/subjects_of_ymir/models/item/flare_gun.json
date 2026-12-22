@@ -6,7 +6,7 @@
 		"layer0": "subjects_of_ymir:item/flare_gun_unloaded"
 	},
 	"overrides": [
-		{"predicate": {"subjects_of_ymir:flare_gun": 1}, "model": "subjects_of_ymir:item/flare_gun_loaded"}
+		{"predicate": {"subjects_of_ymir:flare": 1}, "model": "subjects_of_ymir:item/flare_gun_loaded"}
 	],
 	"display": {
 		"thirdperson_righthand": {

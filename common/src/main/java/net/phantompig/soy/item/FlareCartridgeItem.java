@@ -42,8 +42,8 @@ public class FlareCartridgeItem extends Item implements DyeableLeatherItem, Ammu
     }
 
     @Override
-    public void fire(LivingEntity livingEntity, ItemStack gun, ItemStack ammunition, float power, float inaccuracy) {
-        if (!this.hasColor(ammunition)) return;
+    public ItemStack fire(LivingEntity livingEntity, ItemStack gun, ItemStack ammunition, float power, float inaccuracy) {
+        if (!this.hasColor(ammunition)) return ItemStack.EMPTY;
         final Vec3 lookAngle = livingEntity.getLookAngle();
         final float pitch = (float) (0.85 + 0.15 * Math.random());
         Level level = livingEntity.level();
@@ -80,5 +80,7 @@ public class FlareCartridgeItem extends Item implements DyeableLeatherItem, Ammu
                 SoyNetwork.NETWORK.sendToPlayer(p, new ScreenShakeMessage(300,(float) (2 + strength) / 60));
             }
         });
+
+        return ItemStack.EMPTY;
     }
 }
