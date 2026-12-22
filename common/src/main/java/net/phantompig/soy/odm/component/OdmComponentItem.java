@@ -15,6 +15,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
+import net.phantompig.soy.item.ApShellItem;
 import net.phantompig.soy.item.BladeItem;
 import net.phantompig.soy.item.GasHoldingItem;
 import net.phantompig.soy.item.SoyItems;
@@ -78,6 +79,53 @@ public class OdmComponentItem extends GasHoldingItem {
         return false;
     }
 
+    public int getApShellCapacity() {
+        return this.odmComponent.apShellCapacity();
+    }
+
+    public List<ItemStack> getApShells(ItemStack stack) {
+        if (stack.getOrCreateTag().getList("ApShells", Tag.TAG_COMPOUND).isEmpty()) stack.getOrCreateTag().put("ApShells", new ListTag());
+        return stack.getOrCreateTag().getList("ApShells", Tag.TAG_COMPOUND).stream().map(tag -> ItemStack.of((CompoundTag) tag)).toList();
+    }
+
+    public int getApShellCount(ItemStack stack) {
+        int c = 0;
+        for (ItemStack s : this.getApShells(stack)) {
+            c += s.getCount();
+        }
+        return c;
+    }
+
+    public ItemStack takeApShell(ItemStack stack) {
+        ListTag shells = stack.getOrCreateTag().getList("ApShells", Tag.TAG_COMPOUND);
+        if (shells.isEmpty()) return ItemStack.EMPTY;
+        ItemStack shellStack = ItemStack.of((CompoundTag) shells.remove(0));
+        ItemStack remainder = shellStack.copyWithCount(shellStack.getCount() - 1);
+        shellStack = shellStack.copyWithCount(1);
+        if (EnchantmentHelper.getEnchantments(stack).containsKey(Enchantments.INFINITY_ARROWS)) {
+            shells.add(shellStack.save(new CompoundTag()));
+        }
+        if (!remainder.isEmpty()) {
+            shells.add(remainder.save(new CompoundTag()));
+            stack.getOrCreateTag().put("ApShells", shells);
+        }
+        return shellStack;
+    }
+
+    public boolean hasApShell(ItemStack stack) {
+        return !stack.getOrCreateTag().getList("ApShells", Tag.TAG_COMPOUND).isEmpty();
+    }
+
+    public boolean addApShell(ItemStack stack, ItemStack apShell) {
+        ListTag shells = stack.getOrCreateTag().getList("ApShells", Tag.TAG_COMPOUND);
+        if (this.getApShellCount(stack) < this.getApShellCapacity()) {
+            shells.add(apShell.save(new CompoundTag()));
+            stack.getOrCreateTag().put("ApShells", shells);
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
         return this.odmComponent.gasCapacity() != 0 && super.isBarVisible(stack);
@@ -108,9 +156,18 @@ public class OdmComponentItem extends GasHoldingItem {
                     player.playSound(SoundEvents.ARMOR_EQUIP_IRON,0.6f, 0.8f);
                     return true;
                 }
+                if (this.hasApShell(stack)) {
+                    access.set(takeApShell(stack));
+                    player.playSound(SoundEvents.ARMOR_EQUIP_DIAMOND,0.65f, 1.4f);
+                    return true;
+                }
             } else if (other.getItem() instanceof BladeItem && addBlade(stack, other.copyWithCount(1))) {
                 other.shrink(1);
                 player.playSound(SoundEvents.ARMOR_EQUIP_IRON,0.6f, 0.8f);
+                return true;
+            } else if (other.getItem() instanceof ApShellItem && addApShell(stack, other.copyWithCount(1))) {
+                other.shrink(1);
+                player.playSound(SoundEvents.ARMOR_EQUIP_DIAMOND,0.65f, 1.4f);
                 return true;
             }
         }
@@ -124,6 +181,9 @@ public class OdmComponentItem extends GasHoldingItem {
         if (this.getBladeCapacity() > 0) {
             components.add(Component.translatable("tooltip.subjects_of_ymir.blades", this.getBladeCount(stack), this.getBladeCapacity()));
         }
+        if (this.getApShellCapacity() > 0) {
+            components.add(Component.translatable("tooltip.subjects_of_ymir.ap_shells", this.getApShellCount(stack), this.getApShellCapacity()));
+        }
     }
 
     @Override
@@ -132,10 +192,13 @@ public class OdmComponentItem extends GasHoldingItem {
         for (int i = 0; i < this.getBladeCapacity(); i++) {
             addBlade(s, SoyItems.BLADE.get().getDefaultInstance());
         }
+        for (int i = 0; i < this.getApShellCapacity(); i++) {
+            addApShell(s, SoyItems.AP_SHELL.get().getDefaultInstance());
+        }
         return s;
     }
 
     public boolean shouldAddDefaultInstanceToCreativeMenu() {
-        return this.max > 0 || this.getBladeCapacity() > 0;
+        return this.max > 0 || this.getBladeCapacity() > 0 || this.getApShellCapacity() > 0;
     }
 }

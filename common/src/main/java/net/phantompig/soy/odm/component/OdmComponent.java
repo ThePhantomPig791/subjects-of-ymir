@@ -6,7 +6,7 @@ import oshi.annotation.concurrent.Immutable;
 import java.util.HashMap;
 
 @Immutable
-public record OdmComponent(String name, OdmSlot slot, int gasCapacity, int bladeCapacity, HashMap<Direction, Float> gasStrafeStrength) {
+public record OdmComponent(String name, OdmSlot slot, int gasCapacity, int bladeCapacity, int apShellCapacity, HashMap<Direction, Float> gasStrafeStrength) {
     public String prettyName() {
         StringBuilder builder = new StringBuilder();
         for (String sub : name.split("_")) {

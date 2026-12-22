@@ -11,12 +11,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.phantompig.soy.odm.component.OdmComponentItem;
 import net.phantompig.soy.particle.SoyParticles;
 import net.phantompig.soy.sound.SoySounds;
 import net.threetag.palladium.util.PlayerUtil;
@@ -74,12 +77,39 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
-        if (this.getStack(stack).isEmpty()) {
+        if (this.getStack(stack).isEmpty() && (!(player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem offhandHandle) || offhandHandle.getStack(player.getItemInHand(InteractionHand.OFF_HAND)).isEmpty())) {
+            if (
+                    player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ApgHandleItem handleM && handleM.getStack(player.getItemInHand(InteractionHand.MAIN_HAND)).getItem() instanceof ApShellItem
+                            && player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem handleO && handleO.getStack(player.getItemInHand(InteractionHand.OFF_HAND)).getItem() instanceof ApShellItem
+            ) {
+                return InteractionResultHolder.pass(stack);
+            }
+            ItemStack containedStack = this.getStack(stack);
+            if (containedStack.isEmpty()) {
+                ItemStack odmStack = player.getItemBySlot(EquipmentSlot.LEGS);
+                if (odmStack.getItem() instanceof OdmAttachableAddonArmorItem odm) {
+                    boolean rightHand = (usedHand == InteractionHand.MAIN_HAND) == (player.getMainArm() == HumanoidArm.RIGHT);
+                    ItemStack[] sheaths = new ItemStack[2]; // prioritize opposite-sided sheath
+                    sheaths[rightHand ? 0 : 1] = odm.getLeftSheath(odmStack);
+                    sheaths[rightHand ? 1 : 0] = odm.getRightSheath(odmStack);
+                    for (ItemStack sheath : sheaths) {
+                        if (sheath.getItem() instanceof OdmComponentItem component) {
+                            ItemStack shell = component.takeApShell(sheath);
+                            if (!shell.isEmpty()) {
+                                this.setStack(stack, shell);
+                                PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoundEvents.ARMOR_EQUIP_DIAMOND, SoundSource.PLAYERS, 0.6f, 1.45f + 0.1f * (float) Math.random());
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
             return super.use(level, player, usedHand);
-        } else {
+        } else if (!this.getStack(stack).isEmpty()) {
             player.startUsingItem(usedHand);
             return InteractionResultHolder.consume(stack);
         }
+        return InteractionResultHolder.pass(stack);
     }
 
     @Override

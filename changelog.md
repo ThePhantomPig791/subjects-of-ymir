@@ -1,11 +1,12 @@
 # SOY Changelog
 Beta
 
-0.1.14alpha -> 0.1.14
+0.1.14alpha -> 0.1.15
 
 
-- Added APG Handle and Anti-Personnel Shells
+- Added Anti-Personnel Gear Handle, AP Sheath, and AP Shells
 - Added red, green, and blue cartridges to the SOY creative mode tab
+- Added missing Russian lang entry
 
 TODO:
 - Change what happens when a titan runs out of health
@@ -14,6 +15,8 @@ TODO:
 - Investigate music disc maybe stopping after a minute
 
 - Convert Gas and Spinal Fluid into proper Fluids
+
+- Rebuild basement
 
 - Advanced uniform
 - Thunderspears

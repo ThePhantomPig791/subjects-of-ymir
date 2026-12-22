@@ -179,6 +179,10 @@ public class OdmAttachableAddonArmorItem extends AddonArmorItem {
                 other.shrink(1);
                 player.playSound(SoundEvents.ARMOR_EQUIP_IRON,0.6f, 0.8f);
                 return true;
+            } else if (other.getItem() instanceof ApShellItem && addApShell(stack, other.copyWithCount(1))) {
+                other.shrink(1);
+                player.playSound(SoundEvents.ARMOR_EQUIP_DIAMOND,0.65f, 1.4f);
+                return true;
             }
         }
         return false;
@@ -209,6 +213,15 @@ public class OdmAttachableAddonArmorItem extends AddonArmorItem {
         for (ItemStack componentStack : new ItemStack[]{this.getRightSheath(stack), this.getLeftSheath(stack), this.getTurbine(stack)}) {
             if (componentStack.getItem() instanceof OdmComponentItem comp) {
                 if (comp.addBlade(componentStack, blade)) return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean addApShell(ItemStack stack, ItemStack blade) {
+        for (ItemStack componentStack : new ItemStack[]{this.getRightSheath(stack), this.getLeftSheath(stack), this.getTurbine(stack)}) {
+            if (componentStack.getItem() instanceof OdmComponentItem comp) {
+                if (comp.addApShell(componentStack, blade)) return true;
             }
         }
         return false;

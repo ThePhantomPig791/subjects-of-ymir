@@ -100,6 +100,49 @@
                     }
                 }
             }
+        },
+
+        {
+            "model_layer": {
+                "base": "subjects_of_ymir:odm/sheath_right/#SHEATH_ap_shells",
+                "variables": {
+                    "SHEATH": {
+                        "type": "subjects_of_ymir:odm_sheath_right"
+                    }
+                }
+            },
+            "texture": {
+                "base": "subjects_of_ymir:textures/models/odm/sheath/ap_shells/#SHEATH/#SHELLS.png",
+                "variables": {
+                    "SHEATH": {
+                        "type": "subjects_of_ymir:odm_sheath_right"
+                    },
+                    "SHELLS": {
+                        "type": "subjects_of_ymir:odm_ap_shells_right"
+                    }
+                }
+            }
+        },
+        {
+            "model_layer": {
+                "base": "subjects_of_ymir:odm/sheath_right/#SHEATH_ap_shells",
+                "variables": {
+                    "SHEATH": {
+                        "type": "subjects_of_ymir:odm_sheath_left"
+                    }
+                }
+            },
+            "texture": {
+                "base": "subjects_of_ymir:textures/models/odm/sheath/ap_shells/#SHEATH/#SHELLS.png",
+                "variables": {
+                    "SHEATH": {
+                        "type": "subjects_of_ymir:odm_sheath_left"
+                    },
+                    "SHELLS": {
+                        "type": "subjects_of_ymir:odm_ap_shells_left"
+                    }
+                }
+            }
         }
     ]
 }

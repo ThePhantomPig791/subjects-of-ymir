@@ -22,13 +22,17 @@ public class OdmComponents {
         register("blade_sheath", OdmSlot.SHEATH, 0, 7);
         register("blade_sheath_with_canister", OdmSlot.SHEATH, 1500, 4);
         register("canister_sheath", OdmSlot.SHEATH, 3000, 0);
+        register("anti_personnel_sheath", OdmSlot.SHEATH, 0, 0, 5);
     }
 
     public static void register(String name, OdmSlot slot, int gasCapacity, int bladeCapacity) {
-        ODM_COMPONENTS.put(name, new OdmComponent(name, slot, gasCapacity, bladeCapacity, new HashMap<>()));
+        ODM_COMPONENTS.put(name, new OdmComponent(name, slot, gasCapacity, bladeCapacity, 0, new HashMap<>()));
+    }
+    public static void register(String name, OdmSlot slot, int gasCapacity, int bladeCapacity, int apShellCapacity) {
+        ODM_COMPONENTS.put(name, new OdmComponent(name, slot, gasCapacity, bladeCapacity, apShellCapacity, new HashMap<>()));
     }
     public static void register(String name, OdmSlot slot, int gasCapacity, int bladeCapacity, HashMap<Direction, Float> strafes) {
-        ODM_COMPONENTS.put(name, new OdmComponent(name, slot, gasCapacity, bladeCapacity, strafes));
+        ODM_COMPONENTS.put(name, new OdmComponent(name, slot, gasCapacity, bladeCapacity, 0, strafes));
     }
 
     public static void init(DeferredRegister<Item> itemsRegister) {
