@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "comment": "These items disable the name tag when worn on head. If items in this tag are Openable, they will need to be closed to prevent the name tag from rendering",
+  "values": [
+    "subjects_of_ymir:cloak",
+    "subjects_of_ymir:survey_corps_cloak",
+    "subjects_of_ymir:garrison_cloak",
+    "subjects_of_ymir:military_police_cloak",
+    "subjects_of_ymir:cadet_cloak"
+  ]
+}
