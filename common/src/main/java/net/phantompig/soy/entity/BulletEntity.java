@@ -27,7 +27,7 @@ import org.joml.Vector3f;
 public class BulletEntity extends AbstractHurtingProjectile implements ItemSupplier {
     public BulletEntity(EntityType<? extends BulletEntity> entityType, Level level) {
         super(entityType, level);
-        if (this.level().isClientSide()) {
+        if (this.level().isClientSide() && this.tickCount <= 1) {
             this.level().playLocalSound(this.getX() + (2 * Math.random() - 1), this.getY() + (2 * Math.random() - 1), this.getZ() + (2 * Math.random() - 1), SoySounds.BULLET.get(), SoundSource.NEUTRAL, 50, (float) (0.95 + 0.1 * Math.random()), false);
         }
     }

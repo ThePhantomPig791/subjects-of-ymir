@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,7 +45,7 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
 
         if (!(level instanceof ServerLevel)) return;
 
-        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 512, SoySounds.APG_SHOOT.get(), SoundSource.PLAYERS, 2, (float) (0.9 + 0.2 * Math.random()));
+        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 256, SoySounds.APG_SHOOT.get(), SoundSource.PLAYERS, 2, (float) (0.9 + 0.2 * Math.random()));
         PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 16, SoySounds.CLICK.get(), SoundSource.PLAYERS, 1.5f, (float) (0.75 + 0.1 * Math.random()));
         PlayerUtil.spawnParticleForAll(level, 64, (ParticleOptions) SoyParticles.EMBER.get(), false, livingEntity.getX(), livingEntity.getEyeY(), livingEntity.getZ(), 1, 1, 1, 0.7f, 10);
         PlayerUtil.spawnParticleForAll(level,
@@ -100,38 +101,41 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
-        boolean mainLoaded = player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ApgHandleItem handleM && handleM.getStack(player.getItemInHand(InteractionHand.MAIN_HAND)).getItem() instanceof ApShellItem;
-        boolean offLoaded = player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem handleO && handleO.getStack(player.getItemInHand(InteractionHand.OFF_HAND)).getItem() instanceof ApShellItem;
-        if (this.getStack(stack).isEmpty() && (!(player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem offhandHandle) || offhandHandle.getStack(player.getItemInHand(InteractionHand.OFF_HAND)).isEmpty())) {
-            if ((mainLoaded && offLoaded)) {
-                return InteractionResultHolder.pass(stack);
-            }
+        if (this.isReloading(stack)) return InteractionResultHolder.pass(stack);
+        boolean mainLoaded = false;
+        boolean mainEmpty = true;
+        if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ApgHandleItem handleM) {
+            mainLoaded = handleM.getStack(player.getItemInHand(InteractionHand.MAIN_HAND)).getItem() instanceof ApShellItem;
+            mainEmpty = handleM.getStack(player.getItemInHand(InteractionHand.MAIN_HAND)).isEmpty();
+        }
+        boolean offLoaded = false;
+        boolean offEmpty = true;
+        if (player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ApgHandleItem handleO) {
+            offLoaded = handleO.getStack(player.getItemInHand(InteractionHand.OFF_HAND)).getItem() instanceof ApShellItem;
+            offEmpty = handleO.getStack(player.getItemInHand(InteractionHand.OFF_HAND)).isEmpty();
+        }
+        if (mainEmpty && offEmpty) {
             ItemStack containedStack = this.getStack(stack);
             if (containedStack.isEmpty()) {
                 ItemStack odmStack = player.getItemBySlot(EquipmentSlot.LEGS);
                 if (odmStack.getItem() instanceof OdmAttachableAddonArmorItem odm) {
+                    if (
+                            (!(odm.getRightSheath(odmStack).getItem() instanceof OdmComponentItem rightComponentItem) || !rightComponentItem.hasApShell(odm.getRightSheath(odmStack)))
+                            && (!(odm.getLeftSheath(odmStack).getItem() instanceof OdmComponentItem leftComponentItem) || !leftComponentItem.hasApShell(odm.getLeftSheath(odmStack)))
+                    ) {
+                        return InteractionResultHolder.pass(stack);
+                    }
                     boolean rightHand = (usedHand == InteractionHand.MAIN_HAND) == (player.getMainArm() == HumanoidArm.RIGHT);
                     if (rightHand && odm.hasShotRightHook(odmStack) || !rightHand && odm.hasShotLeftHook(odmStack)) {
                         return InteractionResultHolder.pass(stack);
                     }
-                    ItemStack[] sheaths = new ItemStack[2]; // prioritize opposite-sided sheath
-                    sheaths[rightHand ? 0 : 1] = odm.getLeftSheath(odmStack);
-                    sheaths[rightHand ? 1 : 0] = odm.getRightSheath(odmStack);
-                    for (ItemStack sheath : sheaths) {
-                        if (sheath != null && sheath.getItem() instanceof OdmComponentItem component) {
-                            ItemStack shell = component.takeApShell(sheath);
-                            if (!shell.isEmpty()) {
-                                this.setStack(stack, shell);
-                                PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoundEvents.ARMOR_EQUIP_DIAMOND, SoundSource.PLAYERS, 0.6f, 1.45f + 0.1f * (float) Math.random());
-                                PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 48, SoySounds.APG_RELOAD.get(), SoundSource.PLAYERS, 1, 1);
-                                break;
-                            }
-                        }
-                    }
+                    this.startReloadTimer(stack, player);
+                    PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 48, SoySounds.APG_RELOAD.get(), SoundSource.PLAYERS, 1, 1);
                 }
             }
             return super.use(level, player, usedHand);
         } else if (mainLoaded || offLoaded) {
+            if (level.isClientSide()) return InteractionResultHolder.pass(stack);
             player.startUsingItem(mainLoaded ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
             PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 16, SoySounds.CLICK.get(), SoundSource.PLAYERS, 0.1f, 0.85f);
             return InteractionResultHolder.consume(stack);
@@ -139,6 +143,43 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
             dropEmptyShell(level, player, ShapeUtil.DOWN, player.getMainArm() == HumanoidArm.RIGHT ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
             dropEmptyShell(level, player, ShapeUtil.UP, player.getMainArm() == HumanoidArm.RIGHT ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             return InteractionResultHolder.consume(player.getItemInHand(usedHand));
+        }
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+        if (isSelected && entity instanceof LivingEntity livingEntity && this.isReloading(stack)) {
+            if (livingEntity.getMainHandItem().equals(stack)) this.tickReload(stack, livingEntity, 4, 8, livingEntity.getMainArm() == HumanoidArm.RIGHT, true);
+            else if (livingEntity.getOffhandItem().equals(stack)) this.tickReload(stack, livingEntity, 20, 24, livingEntity.getMainArm() == HumanoidArm.LEFT, false);
+        }
+    }
+
+    private void tickReload(ItemStack stack, LivingEntity entity, int min, int max, boolean rightHand, boolean mainHand) {
+        int time = entity.tickCount - this.getReloadTimeStart(stack);
+        if (time > max) this.stopReloadTimer(stack);
+        else if (time > min) {
+            ItemStack odmStack = entity.getItemBySlot(EquipmentSlot.LEGS);
+            if (!(odmStack.getItem() instanceof OdmAttachableAddonArmorItem odm)) return;
+            if (rightHand ? odm.hasShotRightHook(odmStack) : odm.hasShotLeftHook(odmStack)) return;
+            reload(stack, odmStack, odm, entity, rightHand);
+            entity.swing(mainHand ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+            this.stopReloadTimer(stack);
+        }
+    }
+
+    private void reload(ItemStack stack, ItemStack odmStack, OdmAttachableAddonArmorItem odm, LivingEntity entity, boolean rightHand) {
+        ItemStack[] sheaths = new ItemStack[2]; // prioritize opposite-sided sheath
+        sheaths[rightHand ? 0 : 1] = odm.getLeftSheath(odmStack);
+        sheaths[rightHand ? 1 : 0] = odm.getRightSheath(odmStack);
+        for (ItemStack sheath : sheaths) {
+            if (sheath != null && sheath.getItem() instanceof OdmComponentItem component) {
+                ItemStack shell = component.takeApShell(sheath);
+                if (!shell.isEmpty()) {
+                    this.setStack(stack, shell);
+                    PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getY(), entity.getZ(), 32, SoundEvents.ARMOR_EQUIP_DIAMOND, SoundSource.PLAYERS, 0.6f, 1.45f + 0.1f * (float) Math.random());
+                    break;
+                }
+            }
         }
     }
 
@@ -154,6 +195,23 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
     @Override
     public int getUseDuration(ItemStack stack) {
         return 72000;
+    }
+
+    public boolean isReloading(ItemStack stack) {
+        return this.getReloadTimeStart(stack) >= 0;
+    }
+
+    // Reloading doesn't really use a timer, the stack just tracks when it began reloading
+    public void startReloadTimer(ItemStack stack, Entity entity) {
+        stack.getOrCreateTag().putInt("ReloadTimeStart", entity.tickCount);
+    }
+
+    public void stopReloadTimer(ItemStack stack) {
+        stack.getOrCreateTag().putInt("ReloadTimeStart", -1);
+    }
+
+    public int getReloadTimeStart(ItemStack stack) {
+        return stack.getOrCreateTag().getInt("ReloadTimeStart");
     }
 
     public static void dropEmptyShell(Level level, Player player, Vec3 normal, EquipmentSlot slot) {

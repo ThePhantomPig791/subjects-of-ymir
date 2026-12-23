@@ -23,7 +23,7 @@ public class SoyEntities {
 
     public static RegistrySupplier<EntityType<FlareEntity>> FLARE = ENTITY_TYPES.register(
             "flare",
-            () -> EntityType.Builder.of(FlareEntity::new, MobCategory.MISC).sized(1, 1).fireImmune().updateInterval(1).clientTrackingRange(512).build("flare")
+            () -> EntityType.Builder.of(FlareEntity::new, MobCategory.MISC).sized(1, 1).fireImmune().updateInterval(1).clientTrackingRange(2048).build("flare")
     );
 
     public static RegistrySupplier<EntityType<ThrownBladeEntity>> THROWN_BLADE = ENTITY_TYPES.register(

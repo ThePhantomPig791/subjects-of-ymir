@@ -41,6 +41,9 @@
   "subtitle.subjects_of_ymir.click": "Metal clicks",
   "subtitle.subjects_of_ymir.hook_launch": "Hook launches",
   "subtitle.subjects_of_ymir.hook_land": "Hook lands",
+  "subtitle.subjects_of_ymir.apg_shoots": "Gun fires",
+  "subtitle.subjects_of_ymir.apg_reload": "Gun reloads",
+  "subtitle.subjects_of_ymir.bullet": "Bullet whizzes by",
 
 
   "death.attack.soy.selfBite": "%s tried to eat their own hand",

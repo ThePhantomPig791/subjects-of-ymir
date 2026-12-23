@@ -8,6 +8,7 @@ Beta
 - Added red, green, and blue cartridges to the SOY creative mode tab
 - Added missing Russian lang entry
 - Made closed cloaks prevent the player's name tag from rendering
+- Updated Flare Gun texture
 
 TODO:
 - Change what happens when a titan runs out of health

@@ -185,15 +185,17 @@
   },
   "apg_shoot": {
     "category": "player",
+    "subtitle": "subtitle.subjects_of_ymir.apg_shoot",
     "sounds": [
       {
         "name": "subjects_of_ymir:apg_shoot",
-        "attenuation_distance": 512
+        "attenuation_distance": 256
       }
     ]
   },
   "bullet": {
     "category": "player",
+    "subtitle": "subtitle.subjects_of_ymir.bullet",
     "sounds": [
       {
         "name": "subjects_of_ymir:bullet_0",
@@ -211,6 +213,7 @@
   },
   "apg_reload": {
     "category": "player",
+    "subtitle": "subtitle.subjects_of_ymir.apg_reload",
     "sounds": [
       {
         "name": "subjects_of_ymir:apg_reload",
