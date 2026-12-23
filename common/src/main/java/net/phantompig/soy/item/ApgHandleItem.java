@@ -45,6 +45,7 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
         if (!(level instanceof ServerLevel)) return;
 
         PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 512, SoySounds.APG_SHOOT.get(), SoundSource.PLAYERS, 2, (float) (0.9 + 0.2 * Math.random()));
+        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 16, SoySounds.CLICK.get(), SoundSource.PLAYERS, 1.5f, (float) (0.75 + 0.1 * Math.random()));
         PlayerUtil.spawnParticleForAll(level, 64, (ParticleOptions) SoyParticles.EMBER.get(), false, livingEntity.getX(), livingEntity.getEyeY(), livingEntity.getZ(), 1, 1, 1, 0.7f, 10);
         PlayerUtil.spawnParticleForAll(level,
                 64,
@@ -132,6 +133,7 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
             return super.use(level, player, usedHand);
         } else if (mainLoaded || offLoaded) {
             player.startUsingItem(mainLoaded ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+            PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 16, SoySounds.CLICK.get(), SoundSource.PLAYERS, 0.1f, 0.85f);
             return InteractionResultHolder.consume(stack);
         } else {
             dropEmptyShell(level, player, ShapeUtil.DOWN, player.getMainArm() == HumanoidArm.RIGHT ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);

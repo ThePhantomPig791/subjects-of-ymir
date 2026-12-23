@@ -13,10 +13,8 @@ import net.phantompig.soy.entity.FlareEntity;
 import net.phantompig.soy.entity.SoyEntities;
 import net.phantompig.soy.network.ScreenShakeMessage;
 import net.phantompig.soy.network.SoyNetwork;
-import net.phantompig.soy.particle.FlareParticleOptions;
 import net.phantompig.soy.sound.SoySounds;
 import net.threetag.palladium.util.PlayerUtil;
-import org.joml.Vector3f;
 
 public class FlareCartridgeItem extends Item implements DyeableLeatherItem, AmmunitionItem {
     public FlareCartridgeItem(Properties properties) {
@@ -59,20 +57,6 @@ public class FlareCartridgeItem extends Item implements DyeableLeatherItem, Ammu
         PlayerUtil.playSoundToAll(level, out.x, out.y, out.z, 512, SoySounds.FLARE_SCREECH.get(), SoundSource.PLAYERS, 2, pitch);
         out = out.add(lookAngle.scale(30));
         PlayerUtil.playSoundToAll(level, out.x, out.y, out.z, 512, SoySounds.FLARE_SCREECH.get(), SoundSource.PLAYERS, 2, pitch);
-
-        PlayerUtil.spawnParticleForAll(level,
-                64,
-                new FlareParticleOptions(new Vector3f((color >> 16) & 0xFF, (color >> 8) & 0xFF, (color) & 0xFF).mul(255), 0.6f),
-                false,
-                livingEntity.getX(),
-                livingEntity.getEyeY(),
-                livingEntity.getZ(),
-                0.1f,
-                0.05f,
-                0.1f,
-                0.02f,
-                2
-        );
 
         level.getEntities(null, livingEntity.getBoundingBox().inflate(32)).forEach(e -> {
             if (e instanceof ServerPlayer p) {

@@ -46,7 +46,7 @@ import org.joml.Vector3f;
 import java.util.List;
 
 public class ServerCombatSystem {
-    public final ServerPlayer player;
+    public ServerPlayer player;
     public SoyPlayerExtension extension;
 
     public int attackTimer, nextStageTimer, cooldown;
@@ -153,7 +153,10 @@ public class ServerCombatSystem {
     }
 
     public void startHolding() {
-        if (this.player.getFoodData().getFoodLevel() > 0) SoyProperties.ODM_HOLD_ATTACK_INCREASING.set(this.player, true);
+        if (this.player.getFoodData().getFoodLevel() > 0) {
+            SoyProperties.ODM_HOLD_ATTACK_INCREASING.set(this.player, true);
+            PlayerUtil.playSoundToAll(this.player.level(), this.player.getX(), this.player.getY(), this.player.getZ(), 16, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.15f, 1.5f);
+        }
     }
 
     public void stopHolding() {

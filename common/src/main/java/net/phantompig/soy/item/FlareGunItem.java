@@ -92,6 +92,7 @@ public class FlareGunItem extends ItemStackHoldingItem implements GunItem {
             return super.use(level, player, usedHand);
         } else {
             player.startUsingItem(usedHand);
+            PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 16, SoySounds.CLICK.get(), SoundSource.PLAYERS, 0.1f, 0.9f);
             return InteractionResultHolder.consume(stack);
         }
     }

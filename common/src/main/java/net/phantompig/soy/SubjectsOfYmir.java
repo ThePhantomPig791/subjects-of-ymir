@@ -138,8 +138,9 @@ public class SubjectsOfYmir {
             if (oldPlayer instanceof SoyPlayerExtension oldExt && newPlayer instanceof SoyPlayerExtension newExt) {
                 newExt.soy$setTitanInstance(TitanInstance.fromTag(newPlayer, oldExt.soy$getTitanInstance().toTag()));
             }
-            if (oldPlayer instanceof SoyServerPlayerExtension oldExt && newPlayer instanceof SoyServerPlayerExtension newExt) {
+            if (oldPlayer instanceof SoyServerPlayerExtension oldExt && newPlayer instanceof SoyServerPlayerExtension newExt && newPlayer instanceof ServerPlayer nsp) {
                 newExt.soy$setCombatSystem(oldExt.soy$getCombatSystem());
+                newExt.soy$getCombatSystem().player = nsp;
             }
         }));
 
