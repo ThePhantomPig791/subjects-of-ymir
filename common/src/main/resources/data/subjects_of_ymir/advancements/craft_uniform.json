@@ -195,7 +195,8 @@
       "subjects_of_ymir:turbine_v2",
       "subjects_of_ymir:blade_sheath",
       "subjects_of_ymir:blade_sheath_with_canister",
-      "subjects_of_ymir:canister_sheath"
+      "subjects_of_ymir:canister_sheath",
+      "subjects_of_ymir:anti_personnel_sheath"
     ]
   }
 }

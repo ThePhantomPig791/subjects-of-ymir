@@ -125,7 +125,7 @@
         },
         {
             "model_layer": {
-                "base": "subjects_of_ymir:odm/sheath_right/#SHEATH_ap_shells",
+                "base": "subjects_of_ymir:odm/sheath_left/#SHEATH_ap_shells",
                 "variables": {
                     "SHEATH": {
                         "type": "subjects_of_ymir:odm_sheath_left"

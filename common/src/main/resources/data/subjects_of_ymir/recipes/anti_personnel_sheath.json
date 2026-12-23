@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "subjects_of_ymir:iron_bamboo"
+    },
+    "U": {
+      "item": "subjects_of_ymir:ultrahard_steel_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "I I",
+    "ILI",
+    " U "
+  ],
+  "result": {
+    "item": "subjects_of_ymir:anti_personnel_sheath"
+  }
+}

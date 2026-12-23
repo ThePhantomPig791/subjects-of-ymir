@@ -34,12 +34,11 @@ public class FlareGunItem extends ItemStackHoldingItem implements GunItem {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
-        if (!(level instanceof ServerLevel)) return;
-
         this.fire(level, stack, livingEntity, timeCharged);
 
-        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 512, SoySounds.FLARE_SHOOT.get(), SoundSource.PLAYERS, 2, (float) (0.85 + 0.15 * Math.random()));
+        if (!(level instanceof ServerLevel)) return;
 
+        PlayerUtil.playSoundToAll(level, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 512, SoySounds.FLARE_SHOOT.get(), SoundSource.PLAYERS, 2, (float) (0.85 + 0.15 * Math.random()));
         PlayerUtil.spawnParticleForAll(level, 64, (ParticleOptions) SoyParticles.EMBER.get(), false, livingEntity.getX(), livingEntity.getEyeY(), livingEntity.getZ(), 1, 1, 1, 1.2f, 12);
         PlayerUtil.spawnParticleForAll(level,
                 64,

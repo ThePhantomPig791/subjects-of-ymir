@@ -49,7 +49,8 @@ public class SoyJeiPlugin implements IModPlugin {
     public void registerIngredientAliases(IIngredientAliasRegistration registration) {
         registration.addAliases(VanillaTypes.ITEM_STACK, OdmComponents.ODM_ITEMS.values().stream().map(RegistrySupplier::get).map(Item::getDefaultInstance).toList(), List.of("odm", "3dm", "vertical", "movement", "iceburst", "gas"));
         registration.addAliases(VanillaTypes.ITEM_STACK, SoyItems.UNIFORMS.get(SubjectsOfYmir.rsrc("uniform_leggings")).get().getDefaultInstance(), List.of("3dm", "omni", "omni directional", "omni-directional", "vertical", "movement", "gas"));
-        registration.addAliases(VanillaTypes.ITEM_STACK, SoyItems.RAW_ICEBURST.get().getDefaultInstance(), List.of("odm", "3dm", "vertical", "movement", "gas", "omni", "omni directional", "omni-directional"));
+        registration.addAliases(VanillaTypes.ITEM_STACK, List.of(SoyItems.RAW_ICEBURST.get().getDefaultInstance(), SoyItems.BLADE_HANDLE.get().getDefaultInstance(), SoyItems.BLADE.get().getDefaultInstance()), List.of("odm", "3dm", "vertical", "movement", "gas", "omni", "omni directional", "omni-directional"));
+        registration.addAliases(VanillaTypes.ITEM_STACK, List.of(SoyItems.APG_HANDLE.get().getDefaultInstance(), SoyItems.AP_SHELL.get().getDefaultInstance(), OdmComponents.ODM_ITEMS.get("anti_personnel_sheath").get().getDefaultInstance()), List.of("odm", "3dm", "vertical", "movement", "gas", "omni", "omni directional", "omni-directional", "apg", "antipersonnel"));
     }
 
     @Override

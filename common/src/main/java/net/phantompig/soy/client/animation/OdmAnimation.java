@@ -72,8 +72,8 @@ public class OdmAnimation extends PalladiumAnimation {
                     float progress = (float) Math.cbrt(spd);
                     progress = 1.5f * progress / (progress + 0.5f);
                     if (progress > 0f) {
-                        rightArm = rightArm.lerp(usingApgRight && rightHook ? RIGHT_ARM_AIR_APG : RIGHT_ARM_AIR.scale(usingApgRight ? 0.25 : 1), Easing.INCUBIC.apply(progress));
-                        leftArm = leftArm.lerp(usingApgLeft && leftHook ? LEFT_ARM_AIR_APG : LEFT_ARM_AIR.scale(usingApgLeft ? 0.25 : 1), Easing.INCUBIC.apply(progress));
+                        rightArm = rightArm.lerp(usingApgRight && rightHook ? RIGHT_ARM_AIR_APG : RIGHT_ARM_AIR.scale(usingApgRight ? 0.75 : 1), Easing.INCUBIC.apply(progress));
+                        leftArm = leftArm.lerp(usingApgLeft && leftHook ? LEFT_ARM_AIR_APG : LEFT_ARM_AIR.scale(usingApgLeft ? 0.75 : 1), Easing.INCUBIC.apply(progress));
                     }
                 }
             }

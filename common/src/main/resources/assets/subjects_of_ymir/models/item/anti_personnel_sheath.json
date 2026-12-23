@@ -1,0 +1,38 @@
+{
+	"parent": "subjects_of_ymir:item/anti_personnel_sheath_model",
+	"textures": {
+		"layer0": "subjects_of_ymir:item/anti_personnel_sheath_0"
+	},
+	"overrides": [
+		{
+			"predicate": {
+				"subjects_of_ymir:odm_ap_shells": 0.2
+			},
+			"model": "subjects_of_ymir:item/anti_personnel_sheath_1"
+		},
+		{
+			"predicate": {
+				"subjects_of_ymir:odm_ap_shells": 0.4
+			},
+			"model": "subjects_of_ymir:item/anti_personnel_sheath_2"
+		},
+		{
+			"predicate": {
+				"subjects_of_ymir:odm_ap_shells": 0.6
+			},
+			"model": "subjects_of_ymir:item/anti_personnel_sheath_3"
+		},
+		{
+			"predicate": {
+				"subjects_of_ymir:odm_ap_shells": 0.8
+			},
+			"model": "subjects_of_ymir:item/anti_personnel_sheath_4"
+		},
+		{
+			"predicate": {
+				"subjects_of_ymir:odm_ap_shells": 1
+			},
+			"model": "subjects_of_ymir:item/anti_personnel_sheath_5"
+		}
+	]
+}

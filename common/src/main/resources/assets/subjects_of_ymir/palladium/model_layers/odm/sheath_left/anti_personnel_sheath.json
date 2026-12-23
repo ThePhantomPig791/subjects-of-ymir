@@ -38,11 +38,11 @@
 				{
 					"name": "apg_sheath",
 					"parent": "left_leg",
-					"pivot": [4.9, 7, 0],
+					"pivot": [5.4, 7, 0],
 					"cubes": [
-						{"origin": [2.9, 5, -2], "size": [2, 6, 4], "inflate": 0.05, "uv": [0, 10]},
-						{"origin": [2.9, 5.25, -2], "size": [2, 6, 4], "inflate": 0.2, "uv": [0, 0]},
-						{"origin": [2.9, 9.5, -2], "size": [2, 1, 4], "inflate": 0.21, "uv": [33, 11]}
+						{"origin": [3.4, 4, -2.5], "size": [2, 7, 5], "inflate": 0.05, "uv": [0, 0]},
+						{"origin": [3.4, 4.25, -2.5], "size": [2, 7, 5], "inflate": 0.3, "uv": [0, 12]},
+						{"origin": [3.4, 9.25, -2.5], "size": [2, 1, 5], "inflate": 0.35, "uv": [33, 9]}
 					]
 				},
 				{
@@ -50,8 +50,8 @@
 					"parent": "apg_sheath",
 					"pivot": [4.9, 7, 0],
 					"cubes": [
-						{"origin": [-0.1, 10, -2], "size": [3, 1, 4], "inflate": 0.025, "uv": [34, 0]},
-						{"origin": [-0.1, 8, -2], "size": [3, 1, 4], "inflate": 0.025, "uv": [20, 0]}
+						{"origin": [-0.1, 9.9, -2], "size": [3, 1, 4], "inflate": 0.3, "uv": [34, 0]},
+						{"origin": [-0.1, 8, -2], "size": [3, 1, 4], "inflate": 0.3, "uv": [20, 0]}
 					]
 				}
 			]
