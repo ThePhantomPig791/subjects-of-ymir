@@ -317,7 +317,7 @@
                                     "destination": "subjects_of_ymir:on_founding_tree_explorer_maps",
                                     "decoration": "target_point",
                                     "zoom": 3,
-                                    "search_radius": 30,
+                                    "search_radius": 40,
                                     "skip_existing_chunks": true
                                 },
                                 {
@@ -352,7 +352,7 @@
                                             "destination": "subjects_of_ymir:on_founding_tree_explorer_maps",
                                             "decoration": "target_point",
                                             "zoom": 3,
-                                            "search_radius": 50,
+                                            "search_radius": 100,
                                             "skip_existing_chunks": true
                                         },
                                         {
@@ -373,7 +373,7 @@
                                             "destination": "subjects_of_ymir:on_eldian_village_explorer_maps",
                                             "decoration": "target_x",
                                             "zoom": 3,
-                                            "search_radius": 40,
+                                            "search_radius": 80,
                                             "skip_existing_chunks": true
                                         },
                                         {

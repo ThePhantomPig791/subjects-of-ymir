@@ -4,8 +4,11 @@ import net.minecraft.core.BlockSource;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.SoyConfig;
 import net.phantompig.soy.util.IceburstUtil;
 import net.threetag.palladium.util.EntityUtil;
+import net.threetag.palladium.util.PlayerUtil;
 import org.jetbrains.annotations.NotNull;
 
 public class IceburstItem extends Item {
@@ -47,5 +51,12 @@ public class IceburstItem extends Item {
         ItemStack stack = player.getItemInHand(usedHand);
         if (!player.isCreative() && !EnchantmentHelper.getEnchantments(stack).containsKey(Enchantments.INFINITY_ARROWS)) stack.shrink(1);
         return InteractionResultHolder.success(stack);
+    }
+
+    @Override
+    public void onDestroyed(ItemEntity entity) {
+        super.onDestroyed(entity);
+        IceburstUtil.explode(entity.position(), entity.level(), 3, AABB.ofSize(entity.position(), 7, 7, 7));
+        PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getY(), entity.getZ(), 16, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.2f, 1.8f);
     }
 }

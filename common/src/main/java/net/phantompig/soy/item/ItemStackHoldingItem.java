@@ -2,6 +2,8 @@ package net.phantompig.soy.item;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.SlotAccess;
@@ -12,6 +14,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.threetag.palladium.util.PlayerUtil;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
@@ -78,5 +81,13 @@ public abstract class ItemStackHoldingItem extends Item {
 
     public void playInsertSound(Player player, float pitch) {
         player.playSound(this.insertSound,0.6f, pitch);
+    }
+
+    @Override
+    public void onDestroyed(ItemEntity entity) {
+        super.onDestroyed(entity);
+        ItemEntity containedEntity = new ItemEntity(entity.level(), entity.getX(), entity.getY(), entity.getZ(), this.getStack(entity.getItem()), 0.3 * (Math.random() - 0.5), 0.2, 0.3 * (Math.random() - 0.5));
+        entity.level().addFreshEntity(containedEntity);
+        PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getY(), entity.getZ(), 16, SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1, 1.2f);
     }
 }
