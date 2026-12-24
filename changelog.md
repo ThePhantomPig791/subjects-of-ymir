@@ -5,6 +5,8 @@ Beta
 
 
 - Added Anti-Personnel Gear Handle, AP Sheath, and AP Shells
+- Rebuilt the basement in Eldian Villages
+- Added iron / bamboo decor to Eldian Villages
 - Added red, green, and blue cartridges to the SOY creative mode tab
 - Added missing Russian lang entry
 - Made closed cloaks prevent the player's name tag from rendering
