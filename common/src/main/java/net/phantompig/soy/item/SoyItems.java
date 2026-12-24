@@ -201,6 +201,18 @@ public class SoyItems {
                 entries.add(itemStack);
             }
         });
+        CreativeModeTabRegistry.addToTab(net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS, entries -> {
+            entries.addAfter(Items.AMETHYST_BLOCK, HARDENING_BLOCK.get());
+        });
+        CreativeModeTabRegistry.addToTab(net.minecraft.world.item.CreativeModeTabs.COMBAT, entries -> {
+            for (RegistrySupplier<Item> s : UNIFORMS.values()) {
+                entries.add(s.get());
+            }
+            entries.add(BLADE_HANDLE.get());
+            entries.add(BLADE.get());
+            entries.add(APG_HANDLE.get());
+            entries.add(AP_SHELL.get());
+        });
 
         SoyItemTags.init();
     }

@@ -9,6 +9,7 @@ Beta
 - Added missing Russian lang entry
 - Made closed cloaks prevent the player's name tag from rendering
 - Updated Flare Gun texture
+- Added some items to vanilla creative mode tabs
 
 TODO:
 - Change what happens when a titan runs out of health

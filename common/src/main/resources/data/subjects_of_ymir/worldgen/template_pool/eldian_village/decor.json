@@ -37,6 +37,15 @@
                 "projection": "terrain_matching",
                 "processors": "minecraft:empty"
             }
+        },
+        {
+            "weight": 2,
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "subjects_of_ymir:eldian_village/decor/decor_5",
+                "projection": "rigid",
+                "processors": "minecraft:empty"
+            }
         }
     ]
 }
