@@ -1,7 +1,7 @@
 {
     "variants": {
         "": {
-            "model": "minecraft:block/air"
+            "model": "subjects_of_ymir:block/ymir_pathway"
         }
     }
 }

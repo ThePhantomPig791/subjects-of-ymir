@@ -26,7 +26,7 @@ public class SoyBlocks {
 
     public static final RegistrySupplier<Block> HARDENING_BLOCK = BLOCKS.register("hardening_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.AMETHYST).strength(40, 24).requiresCorrectToolForDrops()));
 
-    public static final RegistrySupplier<Block> YMIR_PATHWAY = BLOCKS.register("ymir_pathway", () -> new YmirPathwayBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).sound(SoundType.EMPTY).strength(0, 0).noParticlesOnBreak().randomTicks().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final RegistrySupplier<Block> YMIR_PATHWAY = BLOCKS.register("ymir_pathway", () -> new YmirPathwayBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).sound(SoundType.EMPTY).strength(-1, 0).noParticlesOnBreak().noCollission().pushReaction(PushReaction.IGNORE)));
     public static final RegistrySupplier<BlockEntityType<YmirPathwayBlockEntity>> YMIR_PATHWAY_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("ymir_pathway_block_entity", () -> BlockEntityType.Builder.of(YmirPathwayBlockEntity::new, YMIR_PATHWAY.get()).build(null));
 
     public static void init() {

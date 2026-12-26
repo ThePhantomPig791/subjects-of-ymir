@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/air",
+  "textures": {
+    "particle": "subjects_of_ymir:block/hardening_block"
+  }
+}

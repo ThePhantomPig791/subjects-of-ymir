@@ -54,8 +54,6 @@ public class ServerCombatSystem {
     public int attackStage = 1; // not zero based!!! (because of how sugar04 named the animations, i'm too lazy to change it)
     public AttackType attackType = AttackType.PUNCH;
 
-    public int odmPressCooldown = 0;
-
     public ServerCombatSystem(ServerPlayer player) {
         this.player = player;
         if (player instanceof SoyPlayerExtension ext) {
@@ -186,6 +184,9 @@ public class ServerCombatSystem {
             PlayerUtil.playSoundToAll(this.player.level(), sweepLocation.x, sweepLocation.y, sweepLocation.z, 32, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.5f, 1.6f);
             PlayerUtil.spawnParticleForAll(this.player.level(), 32, ParticleTypes.SWEEP_ATTACK, false, sweepLocation.x, sweepLocation.y, sweepLocation.z, 0, 0, 0, 0, 1);
             PlayerUtil.spawnParticleForAll(this.player.level(), 16, ParticleTypes.CLOUD, false, sweepLocation.x, sweepLocation.y, sweepLocation.z, 0, 0, 0, 0.1f, (int) (4 * Math.random()));
+            if (this.player.level().getBlockState(BlockPos.containing(sweepLocation)).is(SoyBlocks.HARDENING_BLOCK.get())) {
+                PlayerUtil.playSoundToAll(player.level(), sweepLocation.x, sweepLocation.y, sweepLocation.z, 32, SoySounds.HARDENED_COLLISION.get(), SoundSource.PLAYERS, 1, 0.95f + (float) (0.1 * Math.random()));
+            }
 
             this.player.causeFoodExhaustion(1);
         }
@@ -220,8 +221,6 @@ public class ServerCombatSystem {
 
     public void tick() {
         tickOdmHoldAttack();
-        if (odmPressCooldown > 0) odmPressCooldown--;
-
         if (extension.soy$getTitanInstance().titan == null) return;
         if (extension.soy$getTitanInstance().getProgress() == 0) {
             attackTimer = nextStageTimer = cooldown = 0;

@@ -35,12 +35,11 @@ public class OdmHandlePressMessage extends MessageC2S {
     @Override
     public void handle(MessageContext context) {
         ServerPlayer player = context.getPlayer();
-        if (!(player instanceof SoyServerPlayerExtension ext) || ext.soy$getCombatSystem().odmPressCooldown != 0) return;
+        if (!(player instanceof SoyServerPlayerExtension ext)) return;
         boolean mainhand = player.getMainArm() == HumanoidArm.RIGHT == right;
         ItemStack stack = mainhand ? player.getMainHandItem() : player.getOffhandItem();
         if (stack.getItem() instanceof OdmHandleItem odm) {
             odm.handlePress(player, stack, right);
-            ext.soy$getCombatSystem().odmPressCooldown = 2;
         }
     }
 }

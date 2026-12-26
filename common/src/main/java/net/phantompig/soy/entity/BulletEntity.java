@@ -69,7 +69,7 @@ public class BulletEntity extends AbstractHurtingProjectile implements ItemSuppl
                 if (target instanceof ServerPlayer sp) {
                     sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
                 }
-                target.hurt(SoyDamageSources.bullet(this.level(), this, owner), 1);
+                target.hurt(SoyDamageSources.bullet(this.level(), this, owner), 2);
                 PlayerUtil.spawnParticleForAll(
                         target.level(),
                         32,
