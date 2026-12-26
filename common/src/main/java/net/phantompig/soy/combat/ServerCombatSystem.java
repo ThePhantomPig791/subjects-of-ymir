@@ -389,6 +389,7 @@ public class ServerCombatSystem {
         );
 
         player.level().explode(player, SoyDamageSources.titanPunch(player.level(), player), null, hitPos.x, hitPos.y, hitPos.z, strength, false, getExplosionInteraction(), false);
+        PlayerUtil.playSoundToAll(player.level(), center.x, center.y, center.z, 32, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 2, 0.5f + (float) (0.1 * Math.random()) + strength / 60);
 
         player.level().getEntities(player, box).forEach(e -> {
             e.hurt(SoyDamageSources.titanPunch(player.level(), player), strength);

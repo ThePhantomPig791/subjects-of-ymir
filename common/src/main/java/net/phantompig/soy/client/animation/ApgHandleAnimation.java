@@ -27,13 +27,13 @@ public class ApgHandleAnimation extends PalladiumAnimation {
                 if (rightHand) {
                     builder.get(PlayerModelPart.RIGHT_ARM)
                             .setXRotShortest((float)((double)model.head.xRot - 1.5707963267948966 + spd * Math.sin(builder.getAgeInTicks() + 0.4)))
-                            .setYRotShortest(model.head.yRot + (float) (spd * Math.sin(builder.getAgeInTicks() + 1.2)))
+                            .setYRotShortest(model.head.yRot + (float) (spd * Math.sin(builder.getAgeInTicks() + 1.2)) + (player.isCrouching() ? 0.4f : 0))
                             .setZRotShortest(model.head.zRot + (float) (spd * Math.sin(builder.getAgeInTicks() + 0.3)));
                 }
                 if (leftHand) {
                     builder.get(PlayerModelPart.LEFT_ARM)
                             .setXRotShortest((float)((double)model.head.xRot - 1.5707963267948966 + spd * Math.sin(builder.getAgeInTicks())))
-                            .setYRotShortest(model.head.yRot + (float) (spd * Math.sin(builder.getAgeInTicks() + 2.3)))
+                            .setYRotShortest(model.head.yRot + (float) (spd * Math.sin(builder.getAgeInTicks() + 2.3)) - (player.isCrouching() ? 0.4f : 0))
                             .setZRotShortest(model.head.zRot + (float) (spd * Math.sin(builder.getAgeInTicks() + 1.4)));
                 }
             }

@@ -1,20 +1,17 @@
 package net.phantompig.soy.item;
 
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.phantompig.soy.entity.effect.SoyMobEffects;
 import net.phantompig.soy.player.SoyPlayerExtension;
-import net.phantompig.soy.titan.TitanInstance;
 import org.jetbrains.annotations.NotNull;
 
 public class ActivatedSpineItem extends Item {
@@ -33,14 +30,10 @@ public class ActivatedSpineItem extends Item {
             CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer) player, stack);
         }
 
-        TitanInstance.sequentialRandomizeFor(livingEntity);
-        if (livingEntity instanceof SoyPlayerExtension ext) {
-            ext.soy$getTitanInstance().setCharge(520);
-        }
-        livingEntity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 50, 0, true, false, false));
-        livingEntity.addDeltaMovement(new Vec3(0, 2, 0));
-        if (livingEntity instanceof ServerPlayer pl) {
-            pl.connection.send(new ClientboundSetEntityMotionPacket(pl));
+        if (livingEntity instanceof SoyPlayerExtension ext && ext.soy$getTitanInstance().titan == null) {
+            livingEntity.addEffect(new MobEffectInstance(SoyMobEffects.BLESSING_OF_YMIR.get(), 100, 3, true, true, false));
+        } else {
+            livingEntity.addEffect(new MobEffectInstance(SoyMobEffects.BLESSING_OF_YMIR.get(), 1200, 0, true, true, true));
         }
 
         itemStack.shrink(1);
@@ -50,16 +43,7 @@ public class ActivatedSpineItem extends Item {
     @NotNull
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-        ItemStack itemStack = player.getItemInHand(usedHand);
-        if (
-                !level.isClientSide()
-                && player instanceof SoyPlayerExtension ext
-                && ext.soy$getTitanInstance().titan == null
-        ) {
-            player.startUsingItem(usedHand);
-            return InteractionResultHolder.consume(itemStack);
-        } else {
-            return InteractionResultHolder.pass(itemStack);
-        }
+        player.startUsingItem(usedHand);
+        return InteractionResultHolder.consume(player.getItemInHand(usedHand));
     }
 }

@@ -115,7 +115,7 @@ public class BladeHandleItem extends ItemStackHoldingItem implements OdmHandleIt
             PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.8f, 0.6f + 0.1f * (float) Math.random());
             PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 1.5f, 1.5f + 0.1f * (float) Math.random());
             PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1, 1.4f + 0.1f * (float) Math.random());
-            PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoySounds.BLADE_SLASH.get(), SoundSource.PLAYERS, 0.5f, 1.2f + 0.1f * (float) Math.random());
+            PlayerUtil.playSoundToAll(level, player.getX(), player.getY(), player.getZ(), 32, SoySounds.BLADE_SLASH.get(), SoundSource.PLAYERS, 0.8f, 1.2f + 0.1f * (float) Math.random());
         }
     }
 

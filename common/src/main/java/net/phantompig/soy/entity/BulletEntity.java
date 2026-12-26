@@ -4,7 +4,9 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -14,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -131,8 +134,12 @@ public class BulletEntity extends AbstractHurtingProjectile implements ItemSuppl
         if (!this.isNoGravity()) {
             this.addDeltaMovement(new Vec3(0, -this.getGravity(), 0));
         }
-        if (!this.level().isClientSide() && this.level().getBlockState(this.blockPosition()).is(SoyBlockTags.DESTROYED_BY_BULLETS)) {
-            this.level().destroyBlock(this.blockPosition(), true); // the bullet usually moves so fast that this doesn't get a chance to run but whatever
+        if (this.level() instanceof ServerLevel level) {
+            var chunkPos = new ChunkPos(this.blockPosition());
+            level.getChunkSource().addRegionTicket(TicketType.UNKNOWN, chunkPos, 2, chunkPos);
+            if (level.getBlockState(this.blockPosition()).is(SoyBlockTags.DESTROYED_BY_BULLETS)) {
+                level.destroyBlock(this.blockPosition(), true); // the bullet usually moves so fast that this doesn't get a chance to run but whatever
+            }
         }
         if (this.tickCount > 40) this.discard();
     }

@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -39,6 +40,7 @@ import net.phantompig.soy.block.SoyBlocks;
 import net.phantompig.soy.compat.SoyCompatLayers;
 import net.phantompig.soy.entity.SoyEntities;
 import net.phantompig.soy.entity.TitanCorpseEntity;
+import net.phantompig.soy.entity.effect.SoyMobEffects;
 import net.phantompig.soy.network.ScreenShakeMessage;
 import net.phantompig.soy.network.SoyNetwork;
 import net.phantompig.soy.particle.SoyParticles;
@@ -60,8 +62,8 @@ import org.joml.Vector3f;
 import oshi.annotation.concurrent.Immutable;
 
 import java.awt.*;
+import java.util.*;
 import java.util.List;
-import java.util.UUID;
 
 @Immutable
 public class Titan {
@@ -129,8 +131,15 @@ public class Titan {
         }
 
         entity.extinguishFire();
-        entity.removeAllEffects();
         entity.resetFallDistance();
+
+        Collection<MobEffect> toRemove = new ArrayList<>();
+        for (var effectInstance : entity.getActiveEffects()) {
+            if (!effectInstance.getEffect().equals(SoyMobEffects.BLESSING_OF_YMIR.get())) toRemove.add(effectInstance.getEffect());
+        }
+        for (var e : toRemove) {
+            entity.removeEffect(e);
+        }
 
         ext.soy$getTitanInstance().exhaustSafe(300 + 5 * charge);
 

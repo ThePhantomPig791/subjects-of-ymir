@@ -193,10 +193,14 @@
       "subjects_of_ymir:prototype_turbine_v3",
       "subjects_of_ymir:turbine_v1",
       "subjects_of_ymir:turbine_v2",
+      "subjects_of_ymir:turbine_v3",
       "subjects_of_ymir:blade_sheath",
       "subjects_of_ymir:blade_sheath_with_canister",
       "subjects_of_ymir:canister_sheath",
-      "subjects_of_ymir:anti_personnel_sheath"
+      "subjects_of_ymir:anti_personnel_sheath",
+      "subjects_of_ymir:blade_handle",
+      "subjects_of_ymir:apg_handle",
+      "subjects_of_ymir:ap_shell"
     ]
   }
 }

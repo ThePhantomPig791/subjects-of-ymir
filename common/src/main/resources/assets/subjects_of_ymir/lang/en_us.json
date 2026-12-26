@@ -112,12 +112,13 @@
   "item.subjects_of_ymir.blade_sheath": "Blade Sheath",
   "item.subjects_of_ymir.blade_sheath_with_canister": "Blade Sheath with Canister",
   "item.subjects_of_ymir.canister_sheath": "Canister Sheath",
+  "item.subjects_of_ymir.anti_personnel_sheath": "Anti-Personnel Sheath",
   "item.subjects_of_ymir.prototype_turbine": "Prototype Turbine V1",
   "item.subjects_of_ymir.prototype_turbine_v2": "Prototype Turbine V2",
   "item.subjects_of_ymir.prototype_turbine_v3": "Prototype Turbine V3",
   "item.subjects_of_ymir.turbine_v1": "Turbine V1",
   "item.subjects_of_ymir.turbine_v2": "Turbine V2",
-  "item.subjects_of_ymir.anti_personnel_sheath": "Anti-Personnel Sheath",
+  "item.subjects_of_ymir.turbine_v3": "Turbine V3",
 
   "item.subjects_of_ymir.blade_handle": "Blade Handle",
   "item.subjects_of_ymir.apg_handle": "Anti-Personnel Handle",
@@ -175,6 +176,8 @@
 
   "block.subjects_of_ymir.hardening_block": "Hardening Block",
 
+  "block.subjects_of_ymir.ymir_pathway": "Ymir Pathway",
+
 
   "container.subjects_of_ymir.compression": "Compression Table",
 
@@ -212,6 +215,9 @@
   "stat.subjects_of_ymir.time_as_titan": "Time Spent in Titan Form",
   "stat.subjects_of_ymir.path_points_gained": "Path Points Gained",
   "stat.subjects_of_ymir.amount_steam_healed": "Health Regenerated with Steam Healing",
+
+
+  "effect.subjects_of_ymir.blessing_of_ymir": "Blessing of Ymir",
 
 
   "titan.subjects_of_ymir.attack": "Attack Titan",

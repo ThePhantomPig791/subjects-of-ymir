@@ -4,7 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -73,18 +72,7 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
         if (ammoStack.isEmpty() || ammoStack.is(SoyItems.IRON_BAMBOO.get())) return;
 
         if (ammoStack.getItem() instanceof AmmunitionItem ammo) {
-            if (level.isClientSide()) {
-                entity.setXRot(entity.getXRot() - 8);
-                return;
-            }
-
             ItemStack newAmmo = ammo.fire(entity, stack, ammoStack, ammo instanceof ApShellItem ? 14 : 1, 3);
-
-            final Vec3 lookAngle = entity.getLookAngle();
-            entity.addDeltaMovement(lookAngle.scale(-0.2));
-            if (entity instanceof ServerPlayer sp) {
-                sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
-            }
 
             level.getEntities(null, entity.getBoundingBox().inflate(32)).forEach(e -> {
                 if (e instanceof ServerPlayer p) {
@@ -126,7 +114,7 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
                         return InteractionResultHolder.pass(stack);
                     }
                     boolean rightHand = (usedHand == InteractionHand.MAIN_HAND) == (player.getMainArm() == HumanoidArm.RIGHT);
-                    if (rightHand && odm.hasShotRightHook(odmStack) || !rightHand && odm.hasShotLeftHook(odmStack)) {
+                    if (rightHand && odm.hasShotRightHook(odmStack) || (!rightHand && odm.hasShotLeftHook(odmStack))) {
                         return InteractionResultHolder.pass(stack);
                     }
                     this.startReloadTimer(stack, player);
@@ -148,7 +136,7 @@ public class ApgHandleItem extends ItemStackHoldingItem implements OdmHandleItem
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (isSelected && entity instanceof LivingEntity livingEntity && this.isReloading(stack)) {
+        if ((isSelected || slotId == 0 /*offhand*/) && entity instanceof LivingEntity livingEntity && this.isReloading(stack)) {
             if (livingEntity.getMainHandItem().equals(stack)) this.tickReload(stack, livingEntity, 4, 8, livingEntity.getMainArm() == HumanoidArm.RIGHT, true);
             else if (livingEntity.getOffhandItem().equals(stack)) this.tickReload(stack, livingEntity, 20, 24, livingEntity.getMainArm() == HumanoidArm.LEFT, false);
         }

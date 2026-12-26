@@ -40,30 +40,34 @@ public class FlareCartridgeItem extends Item implements DyeableLeatherItem, Ammu
     }
 
     @Override
-    public ItemStack fire(LivingEntity livingEntity, ItemStack gun, ItemStack ammunition, float power, float inaccuracy) {
+    public ItemStack fire(LivingEntity entity, ItemStack gun, ItemStack ammunition, float power, float inaccuracy) {
         if (!this.hasColor(ammunition)) return ItemStack.EMPTY;
-        final Vec3 lookAngle = livingEntity.getLookAngle();
+        final Vec3 lookAngle = entity.getLookAngle();
         final float pitch = (float) (0.85 + 0.15 * Math.random());
-        Level level = livingEntity.level();
+        Level level = entity.level();
         FlareEntity flareEntity = new FlareEntity(SoyEntities.FLARE.get(), level);
-        flareEntity.setOwner(livingEntity);
-        flareEntity.setPos(livingEntity.getEyePosition());
-        flareEntity.shootFromRotation(livingEntity,  livingEntity.isCrouching() ? livingEntity.getXRot() : -90, livingEntity.getYRot(), 0, Math.max(power - (gun.getItem() instanceof FlareGunItem ? 0 : 10), 0.1f), inaccuracy);
+        flareEntity.setOwner(entity);
+        flareEntity.setPos(entity.getEyePosition());
+        flareEntity.shootFromRotation(entity,  entity.isCrouching() ? entity.getXRot() : -90, entity.getYRot(), 0, Math.max(power - (gun.getItem() instanceof FlareGunItem ? 0 : 10), 0.1f), inaccuracy);
         int color = this.getColor(ammunition);
         flareEntity.setColor(color);
         level.addFreshEntity(flareEntity);
 
-        Vec3 out = livingEntity.position().add(lookAngle.scale(45));
+        Vec3 out = entity.position().add(lookAngle.scale(45));
         PlayerUtil.playSoundToAll(level, out.x, out.y, out.z, 512, SoySounds.FLARE_SCREECH.get(), SoundSource.PLAYERS, 2, pitch);
         out = out.add(lookAngle.scale(30));
         PlayerUtil.playSoundToAll(level, out.x, out.y, out.z, 512, SoySounds.FLARE_SCREECH.get(), SoundSource.PLAYERS, 2, pitch);
 
-        level.getEntities(null, livingEntity.getBoundingBox().inflate(32)).forEach(e -> {
+        level.getEntities(null, entity.getBoundingBox().inflate(32)).forEach(e -> {
             if (e instanceof ServerPlayer p) {
-                double strength = 10 / Math.max(Math.sqrt(livingEntity.distanceTo(p)), 1) / p.getBoundingBox().getYsize();
+                double strength = 10 / Math.max(Math.sqrt(entity.distanceTo(p)), 1) / p.getBoundingBox().getYsize();
                 SoyNetwork.NETWORK.sendToPlayer(p, new ScreenShakeMessage(300,(float) (2 + strength) / 60));
             }
         });
+
+        if (level.isClientSide()) {
+            if (entity.isCrouching()) entity.setXRot(entity.getXRot() - 4);
+        }
 
         return ItemStack.EMPTY;
     }

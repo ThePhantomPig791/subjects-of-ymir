@@ -19,6 +19,7 @@ public class OdmComponents {
         register("prototype_turbine_v3", OdmSlot.TURBINE, 0, 0, new StrafeStrengthBuilder(0.06f).forward(0.1f).up(0.12f).build());
         register("turbine_v1", OdmSlot.TURBINE, 0, 0, new StrafeStrengthBuilder(0.075f).backward(0).build());
         register("turbine_v2", OdmSlot.TURBINE, 0, 0, new StrafeStrengthBuilder(0.125f).forward(0.1f).backward(0.08f).up(0.11f).build());
+        register("turbine_v3", OdmSlot.TURBINE, 2000, 0, new StrafeStrengthBuilder(0.15f).forward(0.12f).backward(0.02f).up(0.12f).build());
         register("blade_sheath", OdmSlot.SHEATH, 0, 7);
         register("blade_sheath_with_canister", OdmSlot.SHEATH, 1500, 4);
         register("canister_sheath", OdmSlot.SHEATH, 3000, 0);

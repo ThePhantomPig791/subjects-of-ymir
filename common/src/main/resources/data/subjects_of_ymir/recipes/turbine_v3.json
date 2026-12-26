@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "E": {
+            "item": "subjects_of_ymir:turbine_v2"
+        },
+        "I": {
+            "item": "subjects_of_ymir:iceburst_engine"
+        },
+        "C": {
+            "item": "subjects_of_ymir:gas_canister"
+        },
+        "S": {
+            "item": "subjects_of_ymir:ultrahard_steel_ingot"
+        }
+    },
+    "pattern": [
+        "SCS",
+        "IEI",
+        " S "
+    ],
+    "result": {
+        "item": "subjects_of_ymir:turbine_v3",
+        "count": 1
+    }
+}

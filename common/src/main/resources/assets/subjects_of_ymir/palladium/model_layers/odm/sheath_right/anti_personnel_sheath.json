@@ -42,15 +42,6 @@
 					]
 				},
 				{
-					"name": "strap",
-					"parent": "apg_sheath",
-					"pivot": [-4.9, 7, 0],
-					"cubes": [
-						{"origin": [-2.9, 9.9, -2], "size": [3, 1, 4], "inflate": 0.3, "uv": [34, 0], "mirror": true},
-						{"origin": [-2.9, 8, -2], "size": [3, 1, 4], "inflate": 0.3, "uv": [20, 0], "mirror": true}
-					]
-				},
-				{
 					"name": "left_leg",
 					"pivot": [-1.9, 12, 0]
 				}

@@ -4,13 +4,15 @@ Beta
 0.1.14alpha -> 0.1.15
 
 
-- Added Anti-Personnel Gear Handle, AP Sheath, and AP Shells
+- Added Anti-Personnel Gear Handle, Turbine V3, AP Sheath, AP Shells
 - Rebuilt the basement in Eldian Villages
+- Added the Ymir Pathway block, an invisible block found only in the Founding Tree, which replaces the "digging for spine in a puddle" titan obtainment method
+- Added the Blessing of Ymir status effect, obtained from the Ymir Pathway block, that grants a Titan and prevents stamina from draining while active
 - Added iron / bamboo decor to Eldian Villages
 - Added red, green, and blue cartridges to the SOY creative mode tab
-- Added missing Russian lang entry
 - Made closed cloaks prevent the player's name tag from rendering
 - Updated Flare Gun texture
+- Added a few missing Russian lang entries
 - Added some items to vanilla creative mode tabs
 
 TODO:
@@ -20,8 +22,6 @@ TODO:
 - Investigate music disc maybe stopping after a minute
 
 - Convert Gas and Spinal Fluid into proper Fluids
-
-- Rebuild basement
 
 - Advanced uniform
 - Thunderspears

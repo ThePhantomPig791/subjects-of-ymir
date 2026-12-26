@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.phantompig.soy.entity.effect.SoyMobEffects;
 import net.phantompig.soy.item.SoyItemTags;
 import net.phantompig.soy.item.SoyItems;
 import net.phantompig.soy.item.SpineItem;
@@ -169,12 +170,12 @@ public class TitanInstance {
         SoyProperties.MAX_STAMINA.set(this.entity, max);
     }
     public void exhaust(int stamina) {
-        if (stamina == 0) return;
+        if (stamina == 0 || this.entity.hasEffect(SoyMobEffects.BLESSING_OF_YMIR.get())) return;
         setStamina(getStamina() - stamina);
         regainStaminaCooldown = (int) (200 * stamina / (stamina + 20f));
     }
     public void exhaustSafe(int stamina) {
-        if (stamina == 0) return;
+        if (stamina == 0 || this.entity.hasEffect(SoyMobEffects.BLESSING_OF_YMIR.get())) return;
         if (stamina >= getStamina()) exhaust(getStamina() - 1);
         else exhaust(stamina);
     }
@@ -230,7 +231,7 @@ public class TitanInstance {
             if (this.limitingStaminaPercentage > 0) this.limitingStaminaPercentage = Math.max(0, this.limitingStaminaPercentage - 0.001f);
         }
 
-        if (getStamina() <= 0 && this.getProgress() > 0) {
+        if (getStamina() <= 0 && this.getProgress() > 0 && !this.entity.hasEffect(SoyMobEffects.BLESSING_OF_YMIR.get())) {
             this.titan.unshiftWithAdverseEffects(entity);
         }
 

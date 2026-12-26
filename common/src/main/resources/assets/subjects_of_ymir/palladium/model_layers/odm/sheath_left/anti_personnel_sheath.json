@@ -44,15 +44,6 @@
 						{"origin": [3.4, 4.25, -2.5], "size": [2, 7, 5], "inflate": 0.3, "uv": [0, 12]},
 						{"origin": [3.4, 9.25, -2.5], "size": [2, 1, 5], "inflate": 0.35, "uv": [33, 9]}
 					]
-				},
-				{
-					"name": "strap",
-					"parent": "apg_sheath",
-					"pivot": [4.9, 7, 0],
-					"cubes": [
-						{"origin": [-0.1, 9.9, -2], "size": [3, 1, 4], "inflate": 0.3, "uv": [34, 0]},
-						{"origin": [-0.1, 8, -2], "size": [3, 1, 4], "inflate": 0.3, "uv": [20, 0]}
-					]
 				}
 			]
 		}
