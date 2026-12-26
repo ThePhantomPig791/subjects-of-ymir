@@ -242,6 +242,7 @@
 
   "blade_slash": {
     "category": "player",
+    "subtitle": "subtitle.subjects_of_ymir.blade_slash",
     "sounds": [
       {
         "name": "subjects_of_ymir:blade_slash",
@@ -257,6 +258,17 @@
         "name": "subjects_of_ymir:titan_step",
         "attenuation_distance": 64,
         "volume": 3
+      }
+    ]
+  },
+
+  "hardened_collision": {
+    "category": "player",
+    "subtitle": "subtitle.subjects_of_ymir.hardened_collision",
+    "sounds": [
+      {
+        "name": "subjects_of_ymir:hardened_collision",
+        "attenuation_distance": 64
       }
     ]
   },

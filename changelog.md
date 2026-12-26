@@ -12,13 +12,15 @@ Beta
 - Added red, green, and blue cartridges to the SOY creative mode tab
 - Made closed cloaks prevent the player's name tag from rendering
 - Updated Flare Gun texture
+- Updated Packed Iron Bamboo texture
+- Added a Hardened Collision sound, which replaces the vanilla sound motley when two crystal / hard metal materials collide
 - Added a few missing Russian lang entries
 - Added some items to vanilla creative mode tabs
+- Fixed the ClientCombatSystem having a reference to a removed LocalPlayer
 
 TODO:
 - Change what happens when a titan runs out of health
 - Make spinal fluid store titan it came from
-- Investigate why blade handles stop swinging randomly
 - Investigate music disc maybe stopping after a minute
 
 - Convert Gas and Spinal Fluid into proper Fluids

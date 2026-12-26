@@ -84,6 +84,7 @@ public abstract class MinecraftMixin implements ClientCombatHolder {
     public void soy$tick(CallbackInfo ci) {
         this.soy$getCombatSystem().tick();
         if (this.level == null && this.soy$combatSystem.heldLeftClick) this.soy$combatSystem.heldLeftClick = false;
+        if (this.soy$getCombatSystem().player.isRemoved()) this.soy$reinstateCombatSystem();
     }
 
     @Unique

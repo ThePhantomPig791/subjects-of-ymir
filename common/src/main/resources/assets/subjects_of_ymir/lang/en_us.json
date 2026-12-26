@@ -44,6 +44,8 @@
   "subtitle.subjects_of_ymir.apg_shoots": "Gun fires",
   "subtitle.subjects_of_ymir.apg_reload": "Gun reloads",
   "subtitle.subjects_of_ymir.bullet": "Bullet whizzes by",
+  "subtitle.subjects_of_ymir.blade_slash": "Blade slashes",
+  "subtitle.subjects_of_ymir.hardened_collision": "Crystalline collision",
 
 
   "death.attack.soy.selfBite": "%s tried to eat their own hand",

@@ -31,6 +31,7 @@ public class SoySounds {
     public static final RegistrySupplier<SoundEvent> BULLET = make("bullet", 128);
     public static final RegistrySupplier<SoundEvent> APG_SHOOT = make("apg_shoot", 512);
     public static final RegistrySupplier<SoundEvent> APG_RELOAD = make("apg_reload", 48);
+    public static final RegistrySupplier<SoundEvent> HARDENED_COLLISION = make("hardened_collision", 64);
 
     public static final RegistrySupplier<SoundEvent> MUSIC_DISC_YOUSEEBIGGIRL = make("music_disc.youseebiggirl", 256);
     public static final RegistrySupplier<SoundEvent> MUSIC_DISC_SPLINTER_WOLF = make("music_disc.splinter_wolf", 256);

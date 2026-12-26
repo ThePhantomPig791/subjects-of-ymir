@@ -1,7 +1,6 @@
 package net.phantompig.soy.power.ability;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
@@ -11,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.SoyConfig;
+import net.phantompig.soy.sound.SoySounds;
 import net.threetag.palladium.power.IPowerHolder;
 import net.threetag.palladium.power.ability.Ability;
 import net.threetag.palladium.power.ability.AbilityInstance;
@@ -80,9 +80,7 @@ public class BlockAbility extends Ability implements AnimationTimer {
                 var attacker = source.getEntity();
                 if (attacker != null) {
                     attacker.hurt(source, amount * SoyConfig.Server.getBlockPercentage() * 0.5f);
-                    PlayerUtil.playSoundToAll(entity.level(), attacker.getX(), attacker.getEyeY(), attacker.getZ(), 32, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 2, 1.6f + (float) (0.1 * Math.random()));
-                    PlayerUtil.playSoundToAll(entity.level(), attacker.getX(), attacker.getEyeY(), attacker.getZ(), 32, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 2, 1.4f + (float) (0.1 * Math.random()));
-                    PlayerUtil.playSoundToAll(entity.level(), attacker.getX(), attacker.getEyeY(), attacker.getZ(), 32, SoundEvents.METAL_PLACE, SoundSource.PLAYERS, 2, 1.2f + (float) (0.1 * Math.random()));
+                    PlayerUtil.playSoundToAll(entity.level(), attacker.getX(), attacker.getEyeY(), attacker.getZ(), 64, SoySounds.HARDENED_COLLISION.get(), SoundSource.PLAYERS, 3, 0.95f + (float) (0.1 * Math.random()));
                     PlayerUtil.spawnParticleForAll(entity.level(), 64,
                             ParticleTypes.FLASH, true,
                             entity.getX(), entity.getY() + entity.getEyeHeight() * 0.8, entity.getZ(),

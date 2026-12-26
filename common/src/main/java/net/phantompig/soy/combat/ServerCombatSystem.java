@@ -356,9 +356,7 @@ public class ServerCombatSystem {
                 && ((player instanceof HardeningSystemHolder hsh && hsh.soy$getHardeningSystem().getKnuckles() > 0)
                         || (player instanceof ArmorSystemHolder arh && arh.soy$getArmorSystem().hasUpperArmor()))
         ) {
-            PlayerUtil.playSoundToAll(player.level(), center.x, center.y, center.z, 32, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 2, 1.6f + (float) (0.1 * Math.random()));
-            PlayerUtil.playSoundToAll(player.level(), center.x, center.y, center.z, 32, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 2, 1.4f + (float) (0.1 * Math.random()));
-            PlayerUtil.playSoundToAll(player.level(), center.x, center.y, center.z, 32, SoundEvents.METAL_PLACE, SoundSource.PLAYERS, 2, 1.2f + (float) (0.1 * Math.random()));
+            PlayerUtil.playSoundToAll(player.level(), center.x, center.y, center.z, 64, SoySounds.HARDENED_COLLISION.get(), SoundSource.PLAYERS, 2, 0.95f + (float) (0.1 * Math.random()));
         }
         if (!hitState.isAir()) PlayerUtil.spawnParticleForAll(
                 player.level(), 32,

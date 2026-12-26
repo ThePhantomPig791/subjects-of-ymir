@@ -23,6 +23,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.block.SoyBlockTags;
+import net.phantompig.soy.block.SoyBlocks;
 import net.phantompig.soy.item.SoyItems;
 import net.phantompig.soy.particle.SoyParticles;
 import net.phantompig.soy.property.SoyProperties;
@@ -123,8 +124,13 @@ public class BulletEntity extends AbstractHurtingProjectile implements ItemSuppl
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        if (!this.level().isClientSide() && this.level().getBlockState(result.getBlockPos()).is(SoyBlockTags.DESTROYED_BY_BULLETS)) {
-            this.level().destroyBlock(result.getBlockPos(), true);
+        if (!this.level().isClientSide()) {
+            if (this.level().getBlockState(result.getBlockPos()).is(SoyBlockTags.DESTROYED_BY_BULLETS)) {
+                this.level().destroyBlock(result.getBlockPos(), true);
+            } else if (this.level().getBlockState(result.getBlockPos()).is(SoyBlocks.HARDENING_BLOCK.get())) {
+                var center = result.getBlockPos().getCenter();
+                PlayerUtil.playSoundToAll(this.level(), center.x, center.y, center.z, 64, SoySounds.HARDENED_COLLISION.get(), SoundSource.BLOCKS, 1, 1.1f);
+            }
         }
     }
 

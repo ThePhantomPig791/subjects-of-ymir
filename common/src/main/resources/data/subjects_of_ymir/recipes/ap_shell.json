@@ -6,7 +6,7 @@
             "item": "minecraft:tnt"
         },
         "B": {
-            "item": "subjects_of_ymir:iron_bamboo"
+            "item": "subjects_of_ymir:packed_iron_bamboo"
         }
     },
     "pattern": [
@@ -15,6 +15,7 @@
         "B"
     ],
     "result": {
-        "item": "subjects_of_ymir:ap_shell"
+        "item": "subjects_of_ymir:ap_shell",
+        "count": 4
     }
 }

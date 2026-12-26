@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -59,9 +58,7 @@ public abstract class LivingEntityMixin extends Entity {
         if (entity instanceof SoyPlayerExtension ext && ext.soy$getTitanInstance().getProgress() > 0) {
             TitanInstance.NapeProtection napeProtection = ext.soy$getTitanInstance().getNapeProtectionType();
             if (napeProtection == TitanInstance.NapeProtection.ARMORED && damageAmount > 6) {
-                PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getEyeY(), entity.getZ(), 32, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.6f, 1.6f + (float) (0.1 * Math.random()));
-                PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getEyeY(), entity.getZ(), 32, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 0.6f, 1.4f + (float) (0.1 * Math.random()));
-                PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getEyeY(), entity.getZ(), 32, SoundEvents.METAL_PLACE, SoundSource.PLAYERS, 0.6f, 1.2f + (float) (0.1 * Math.random()));
+                PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getEyeY(), entity.getZ(), 64, SoySounds.HARDENED_COLLISION.get(), SoundSource.PLAYERS, 2, 0.95f + (float) (0.1 * Math.random()));
             }
             if (napeProtection == TitanInstance.NapeProtection.NONE) {
                 if (ext.soy$getTitanInstance().hitsNape(damageSource)) {

@@ -15,7 +15,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -179,9 +178,7 @@ public class OdmNodeEntity extends AbstractHurtingProjectile {
         final boolean hitHardenedCrystal = result instanceof BlockHitResult bHit && this.level().getBlockState(bHit.getBlockPos()).is(SoyBlocks.HARDENING_BLOCK.get());
         PlayerUtil.playSoundToAll(this.level(), this.getX(), this.getY(), this.getZ(), 64, SoySounds.HOOK_LAND.get(), SoundSource.PLAYERS, v, p);
         if (hitHardenedCrystal) {
-            PlayerUtil.playSoundToAll(this.level(), result.getLocation().x, result.getLocation().y, result.getLocation().z, 32, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.6f, p + 0.7f);
-            PlayerUtil.playSoundToAll(this.level(), result.getLocation().x, result.getLocation().y, result.getLocation().z, 32, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 0.6f, p + 0.5f);
-            PlayerUtil.playSoundToAll(this.level(), result.getLocation().x, result.getLocation().y, result.getLocation().z, 32, SoundEvents.METAL_PLACE, SoundSource.PLAYERS, 0.6f, p + 0.3f);
+            PlayerUtil.playSoundToAll(this.level(), result.getLocation().x, result.getLocation().y, result.getLocation().z, 64, SoySounds.HARDENED_COLLISION.get(), SoundSource.PLAYERS, 0.4f, p + 0.4f);
         }
         if (this.getOwner() instanceof Player pl) {
             PlayerUtil.playSound(pl, this.getX(), this.getY(), this.getZ(), SoySounds.HOOK_LAND.get(), SoundSource.PLAYERS, v, p);
