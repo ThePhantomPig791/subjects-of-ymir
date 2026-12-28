@@ -8,6 +8,11 @@
   "subtitle.subjects_of_ymir.click": "Металлические щелчки",
   "subtitle.subjects_of_ymir.hook_launch": "Запуск крюка",
   "subtitle.subjects_of_ymir.hook_land": "Крюк зацепился",
+  "subtitle.subjects_of_ymir.apg_shoots": "Выстрел из оружия",
+  "subtitle.subjects_of_ymir.apg_reload": "Перезарядка оружия",
+  "subtitle.subjects_of_ymir.bullet": "Свист пули",
+  "subtitle.subjects_of_ymir.blade_slash": "Удар клинком",
+  "subtitle.subjects_of_ymir.hardened_collision": "Столкновение укрепления",
 
 
   "death.attack.soy.selfBite": "%s Попытался съесть свою руку",
@@ -15,6 +20,7 @@
   "death.attack.soy.slice": "%s was Использовал экипировку не по назначению %s",
   "death.attack.soy.titanPunch": "%s был обращен в прах %s",
   "death.attack.soy.eat": "%s был съеден %s",
+  "death.attack.soy.bullet": "%s был пробит насквозь %s",
 
   
   "itemGroup.subjects_of_ymir.soy": "Потомки Имир",
@@ -60,16 +66,21 @@
   "item.subjects_of_ymir.blade_sheath": "Ножны",
   "item.subjects_of_ymir.blade_sheath_with_canister": "Ножны с канистрой",
   "item.subjects_of_ymir.canister_sheath": "Подвесные канистры",
+  "item.subjects_of_ymir.anti_personnel_sheath": "Противопехотные ножны",
   "item.subjects_of_ymir.prototype_turbine": "Прототип тубины v1",
   "item.subjects_of_ymir.prototype_turbine_v2": "Прототип турбины v2",
   "item.subjects_of_ymir.prototype_turbine_v3": "Прототип турбины v3",
   "item.subjects_of_ymir.turbine_v1": "Турбина v1",
   "item.subjects_of_ymir.turbine_v2": "Турбина V2",
+  "item.subjects_of_ymir.turbine_v3": "Турбина V3",
 
   "item.subjects_of_ymir.blade_handle": "Рукоять",
+  "item.subjects_of_ymir.apg_handle": "Рукоять противопехотного оружия",
 
   "item.subjects_of_ymir.flare_gun": "Сигнальная пушка",
   "item.subjects_of_ymir.flare_cartridge": "Сигнальный заряд",
+  "item.subjects_of_ymir.ap_shell": "Противопехотный снаряд",
+  "item.subjects_of_ymir.bullet": "Пуля",
 
 
   "tooltip.subjects_of_ymir.spine": "%s's позвонок",
@@ -84,9 +95,9 @@
   "tooltip.subjects_of_ymir.odm_attachable.right_sheath": "§nПравые ножны:§r %s",
   "tooltip.subjects_of_ymir.odm_attachable.left_sheath": "§nЛевые ножны:§r %s",
   "tooltip.subjects_of_ymir.blades": "Клинки: %s/%s",
-
+  "tooltip.subjects_of_ymir.ap_shells": "Снаряды: %s/%s",
+  "tooltip.subjects_of_ymir.ammo": "Боеприпасы: %s",
   "tooltip.subjects_of_ymir.flare_cartridge_color": "Цвет сигнального заряда: %s",
-
   "tooltip.subjects_of_ymir.packed_iron_bamboo": "Прочный сбоку, но слабый сверху или снизу.",
 
 
@@ -96,13 +107,17 @@
 
   "block.subjects_of_ymir.iceburst_ore": "Руда ледяного пламени",
   "block.subjects_of_ymir.deepslate_iceburst_ore": "Глубинносланцевая руда ледяного пламени",
-
   "block.subjects_of_ymir.iron_bamboo": "Железный бамбук",
   "block.subjects_of_ymir.packed_iron_bamboo": "Упакованный железный бамбук",
-
   "block.subjects_of_ymir.compression_table": "Станок прессования",
-
   "block.subjects_of_ymir.hardening_block": "Блок укрепления",
+  "block.subjects_of_ymir.ymir_pathway": "Пути Имир",
+
+
+  "entity.subjects_of_ymir.bullet": "Пуля",
+
+
+  "effect.subjects_of_ymir.blessing_of_ymir": "Благословение Имир",
 
 
   "container.subjects_of_ymir.compression": "Станок прессования",
