@@ -146,18 +146,6 @@
 							"chance": 0.002
 						}
 					]
-				},
-				{
-					"type": "minecraft:item",
-					"name": "subjects_of_ymir:turbine_v1",
-					"weight": 1,
-					"functions": [],
-					"conditions": [
-						{
-							"condition": "minecraft:random_chance",
-							"chance": 0.0005
-						}
-					]
 				}
 			]
 		},

@@ -1,0 +1,52 @@
+{
+  "base": "subjects_of_ymir:textures/models/titan/corpse_burned_overlay.png",
+  "variables": {
+    "NAMESPACE": {
+      "type": "subjects_of_ymir:titan_namespace"
+    },
+    "TITAN": {
+      "type": "subjects_of_ymir:titan_id"
+    },
+    "VAR": {
+      "type": "subjects_of_ymir:titan_variant"
+    },
+    "PROGRESS": {
+      "type": "subjects_of_ymir:titan_progress",
+      "subtract": 26,
+      "min": 0,
+      "max": 20
+    },
+    "DECAYONE": {
+      "type": "subjects_of_ymir:titan_decay",
+      "subtract": 420,
+      "min": 0,
+      "max": 255
+    },
+    "DECAYTWO": {
+      "type": "subjects_of_ymir:titan_decay",
+      "multiply": -1,
+      "add": 640,
+      "min": 0,
+      "max": 255
+    }
+  },
+  "transformers": [
+    {
+      "type": "palladium:alpha_mask",
+      "mask": "subjects_of_ymir:textures/models/alpha_masks/shift/#PROGRESS.png"
+    },
+    {
+      "type": "palladium:alpha_mask",
+      "mask": "#NAMESPACE:textures/models/titan/#TITAN/#VAR/skin.png"
+    },
+    {
+      "type": "palladium:alpha_mask",
+      "mask": "subjects_of_ymir:textures/models/alpha_masks/corpse/decay/128/#DECAYONE.png"
+    },
+    {
+      "type": "palladium:alpha_mask",
+      "mask": "subjects_of_ymir:textures/models/alpha_masks/corpse/decay/128/#DECAYTWO.png"
+    }
+  ],
+  "output": "#NAMESPACE:textures/models/titans/#TITAN/#VAR/special_burned_#PROGRESS_#DECAYONE_#DECAYTWO"
+}

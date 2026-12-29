@@ -18,7 +18,7 @@
     },
     "DECAY": {
       "type": "subjects_of_ymir:titan_decay",
-      "subtract": 380,
+      "subtract": 420,
       "min": 0,
       "max": 255
     }

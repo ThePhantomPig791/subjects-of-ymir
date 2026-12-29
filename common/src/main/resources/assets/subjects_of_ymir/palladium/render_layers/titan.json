@@ -75,6 +75,24 @@
           }
         }
       },
+      "texture": "#subjects_of_ymir:titan_skin_burned"
+    },
+    {
+      "type": "geckolib:default",
+      "model": {
+        "base": "#NAMESPACE:geo/titan/#TITAN/#VAR/skin.geo.json",
+        "variables": {
+          "NAMESPACE": {
+            "type": "subjects_of_ymir:titan_namespace"
+          },
+          "TITAN": {
+            "type": "subjects_of_ymir:titan_id"
+          },
+          "VAR": {
+            "type": "subjects_of_ymir:titan_variant"
+          }
+        }
+      },
       "texture": "#subjects_of_ymir:titan_hair"
     },
     {
@@ -131,6 +149,24 @@
         }
       },
       "texture": "#subjects_of_ymir:hardening_all"
+    },
+    {
+      "type": "geckolib:default",
+      "model": {
+        "base": "#NAMESPACE:geo/titan/#TITAN/#VAR/special.geo.json",
+        "variables": {
+          "NAMESPACE": {
+            "type": "subjects_of_ymir:titan_namespace"
+          },
+          "TITAN": {
+            "type": "subjects_of_ymir:titan_id"
+          },
+          "VAR": {
+            "type": "subjects_of_ymir:titan_variant"
+          }
+        }
+      },
+      "texture": "#subjects_of_ymir:titan_special_burned"
     }
   ]
 }

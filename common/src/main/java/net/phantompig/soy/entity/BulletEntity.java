@@ -16,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -141,7 +140,7 @@ public class BulletEntity extends AbstractHurtingProjectile implements ItemSuppl
             this.addDeltaMovement(new Vec3(0, -this.getGravity(), 0));
         }
         if (this.level() instanceof ServerLevel level) {
-            var chunkPos = new ChunkPos(this.blockPosition());
+            var chunkPos = this.chunkPosition();
             level.getChunkSource().addRegionTicket(TicketType.UNKNOWN, chunkPos, 2, chunkPos);
             if (level.getBlockState(this.blockPosition()).is(SoyBlockTags.DESTROYED_BY_BULLETS)) {
                 level.destroyBlock(this.blockPosition(), true); // the bullet usually moves so fast that this doesn't get a chance to run but whatever

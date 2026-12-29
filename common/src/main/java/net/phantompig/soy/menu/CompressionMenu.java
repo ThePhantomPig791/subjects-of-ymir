@@ -1,9 +1,7 @@
 package net.phantompig.soy.menu;
 
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -17,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
-import net.phantompig.soy.SubjectsOfYmir;
 import net.phantompig.soy.block.SoyBlocks;
 import net.phantompig.soy.item.DataHoldingItem;
 import net.phantompig.soy.item.GasHoldingItem;
@@ -302,16 +299,8 @@ public class CompressionMenu extends AbstractContainerMenu {
     }
 
     public static class CompressionByproductSlot extends Slot {
-        public static final ResourceLocation NO_ITEM_ICON = SubjectsOfYmir.rsrc("item/empty_compression_byproduct");
-
         public CompressionByproductSlot(Container container, int slot, int x, int y) {
             super(container, slot, x, y);
-        }
-
-        @Nullable
-        @Override
-        public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
-            return Pair.of(InventoryMenu.BLOCK_ATLAS, NO_ITEM_ICON);
         }
     }
 

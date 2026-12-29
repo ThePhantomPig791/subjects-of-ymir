@@ -60,7 +60,7 @@ public class OdmNodeEntity extends AbstractHurtingProjectile {
     public void tick() {
         super.tick();
         if (this.level() instanceof ServerLevel level) {
-            level.getChunkSource().addRegionTicket(TicketType.UNKNOWN, this.chunkPosition(), 3, this.chunkPosition());
+            level.getChunkSource().addRegionTicket(TicketType.UNKNOWN, this.chunkPosition(), 2, this.chunkPosition());
         }
         if (this.getStuck()) {
             // pull player

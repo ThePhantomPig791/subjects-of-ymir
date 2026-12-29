@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -476,7 +477,13 @@ public class Titan {
                     GrabbingAbility.startGrabbing(grabber, corpse);
                     SoyProperties.GRABBED.set(entity, false);
                 }
+
+                PlayerUtil.spawnParticleForAll(entity.level(), 64, (SimpleParticleType) SoyParticles.LARGE_STEAM.get(), false, entity.getX(), entity.getY() + ext.soy$getTitanInstance().titan.scale * 1.4, entity.getZ(), 0.2f, 0.1f, 0.2f, 0.05f, 6);
+                PlayerUtil.spawnParticleForAll(entity.level(), 64, (SimpleParticleType) SoyParticles.SMALL_STEAM.get(), false, entity.getX(), entity.getY() + ext.soy$getTitanInstance().titan.scale * 1.4, entity.getZ(), 0.2f, 0.1f, 0.2f, 0.1f, 12);
+                PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getY() + ext.soy$getTitanInstance().titan.scale * 1.4, entity.getZ(), 32, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 3, 0.8f);
+                PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getY() + ext.soy$getTitanInstance().titan.scale * 1.4, entity.getZ(), 32, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 3, 0.85f + (float) (0.1 * Math.random()));
             }
+
         }
 
         ext.soy$getTitanInstance().setProgress(0);
