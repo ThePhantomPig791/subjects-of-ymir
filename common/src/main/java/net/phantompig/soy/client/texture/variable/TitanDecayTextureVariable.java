@@ -21,6 +21,10 @@ public class TitanDecayTextureVariable extends AbstractIntegerTextureVariable {
 
     @Override
     public int getNumber(DataContext context) {
+        return getDecay(context);
+    }
+
+    public static int getDecay(DataContext context) {
         return (int) (-255 * (SoyProperties.DECAY.get(context.getEntity()) - TitanInstance.MAX_CORPSE_DECAY) / (float) TitanInstance.MAX_CORPSE_DECAY); // https://www.desmos.com/calculator/ffcoddolmo
     }
 

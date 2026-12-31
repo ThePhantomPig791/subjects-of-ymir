@@ -1,6 +1,6 @@
 {
     "type": "minecraft:jigsaw",
-    "biomes": "#subjects_of_ymir:has_eldian_village",
+    "biomes": "#subjects_of_ymir:has_small_castle",
     "step": "surface_structures",
     "spawn_overrides": {},
     "terrain_adaptation": "beard_thin",

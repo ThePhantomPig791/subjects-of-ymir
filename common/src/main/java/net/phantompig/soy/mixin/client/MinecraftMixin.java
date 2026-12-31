@@ -31,18 +31,18 @@ public abstract class MinecraftMixin implements ClientCombatHolder {
     @Override
     @Unique
     public ClientCombatSystem soy$getCombatSystem() {
-        if (this.soy$combatSystem == null || this.soy$combatSystem.player == null) soy$reinstateCombatSystem();
+        if (this.soy$combatSystem == null) soy$reinstateCombatSystem();
         return this.soy$combatSystem;
     }
 
     @Unique
     private void soy$reinstateCombatSystem() {
-        this.soy$combatSystem = new ClientCombatSystem(this.player);
+        this.soy$combatSystem = new ClientCombatSystem();
     }
 
     @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
     public void soy$startAttack(CallbackInfoReturnable<Boolean> ci) {
-        if (this.soy$combatSystem == null || this.soy$combatSystem.player == null) soy$reinstateCombatSystem();
+        if (this.soy$combatSystem == null) soy$reinstateCombatSystem();
         if (this.player != null && SoyProperties.PROGRESS.get(this.player) > 0 && !this.player.isSpectator() && AbilityUtil.getEnabledInstances(this.player, SoyAbilities.BLOCK.get()).isEmpty()) {
             this.soy$combatSystem.attack();
             if (this.player.attackStrengthTicker >= 0) player.setYBodyRot(player.getYHeadRot());
@@ -84,7 +84,6 @@ public abstract class MinecraftMixin implements ClientCombatHolder {
     public void soy$tick(CallbackInfo ci) {
         this.soy$getCombatSystem().tick();
         if (this.level == null && this.soy$combatSystem.heldLeftClick) this.soy$combatSystem.heldLeftClick = false;
-        if (this.soy$getCombatSystem() != null && this.soy$getCombatSystem().player != null && this.soy$getCombatSystem().player.isRemoved()) this.soy$reinstateCombatSystem();
     }
 
     @Unique

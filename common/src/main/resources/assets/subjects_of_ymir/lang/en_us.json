@@ -164,8 +164,10 @@
   "tooltip.subjects_of_ymir.packed_iron_bamboo": "Strong from the side, but weak from the top or bottom",
 
 
-  "filled_map.founding_tree": "Eldian Explorer Map",
-  "filled_map.eldian_village": "Eldian Explorer Map",
+  "filled_map.subjects_of_ymir.founding_tree": "Eldian Explorer Map",
+  "filled_map.subjects_of_ymir.eldian_village": "Eldian Explorer Map",
+  "filled_map.subjects_of_ymir.castle": "Survey Corps Explorer Map",
+  "filled_map.subjects_of_ymir.small_castle": "Survey Corps Explorer Map",
 
 
   "block.subjects_of_ymir.iceburst_ore": "Iceburst Ore",

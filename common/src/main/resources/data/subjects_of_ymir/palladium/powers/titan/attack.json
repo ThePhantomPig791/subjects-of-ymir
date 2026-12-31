@@ -498,7 +498,16 @@
     },
     "berserk_unlock": {
       "type": "subjects_of_ymir:berserk",
-      "icon": "minecraft:textures/mob_effect/fire_resistance.png",
+      "icon": {
+        "type": "palladium:compound",
+        "icons": [
+          "subjects_of_ymir:textures/icon/titan_face/outline_back.png",
+          "#subjects_of_ymir:face_icon/head",
+          "#subjects_of_ymir:face_icon/eyes",
+          "#subjects_of_ymir:face_icon/hair",
+          "subjects_of_ymir:textures/icon/titan_face/berserk.png"
+        ]
+      },
       "title": {
         "translate": "ability.text.subjects_of_ymir.attack.berserk.title"
       },
@@ -507,6 +516,7 @@
       },
       "gui_position": [0, -3.75],
       "gui_frame_type": "challenge",
+      "list_index": 1,
       "max_time": 1200,
       "conditions": {
         "unlocking": [
@@ -519,7 +529,10 @@
             "stat": "subjects_of_ymir:time_as_titan",
             "min": 24000
           }
-        ]
+        ],
+        "enabling": {
+          "type": "palladium:action"
+        }
       }
     },
 
@@ -740,7 +753,7 @@
           "ability": "berserk_unlock",
           "property": "timer",
           "min": 1,
-          "max": 1200
+          "max": 1201
         }
       }
     },
@@ -755,7 +768,22 @@
           "ability": "berserk_unlock",
           "property": "timer",
           "min": 1,
-          "max": 1200
+          "max": 1201
+        }
+      }
+    },
+    "berserk_particles_smoke": {
+      "type": "palladium:particles",
+      "hidden": true,
+      "emitter": "subjects_of_ymir:steam_healing_titan",
+      "particle_type": "minecraft:campfire_cosy_smoke",
+      "conditions": {
+        "enabling": {
+          "type": "palladium:ability_integer_property",
+          "ability": "berserk_unlock",
+          "property": "timer",
+          "min": 1,
+          "max": 1201
         }
       }
     },
@@ -770,7 +798,55 @@
           "ability": "berserk_unlock",
           "property": "timer",
           "min": 1,
-          "max": 1200
+          "max": 1201
+        }
+      }
+    },
+    "berserk_render_layer": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "subjects_of_ymir:berserk_veins",
+      "conditions": {
+        "enabling": {
+          "type": "palladium:ability_integer_property",
+          "ability": "berserk_unlock",
+          "property": "timer",
+          "min": 1,
+          "max": 1201
+        }
+      }
+    },
+    "berserk_sound": {
+      "type": "palladium:play_sound",
+      "hidden": true,
+      "looping": true,
+      "sound": "minecraft:block.fire.ambient",
+      "volume": 5,
+      "pitch": 0.8,
+      "conditions": {
+        "enabling": {
+          "type": "palladium:ability_integer_property",
+          "ability": "berserk_unlock",
+          "property": "timer",
+          "min": 1,
+          "max": 1201
+        }
+      }
+    },
+    "berserk_sound_2": {
+      "type": "palladium:play_sound",
+      "hidden": true,
+      "looping": true,
+      "sound": "subjects_of_ymir:gas_burst",
+      "volume": 0.1,
+      "pitch": 0.6,
+      "conditions": {
+        "enabling": {
+          "type": "palladium:ability_integer_property",
+          "ability": "berserk_unlock",
+          "property": "timer",
+          "min": 1,
+          "max": 1201
         }
       }
     },

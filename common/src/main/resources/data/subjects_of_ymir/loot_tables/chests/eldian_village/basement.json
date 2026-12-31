@@ -305,86 +305,23 @@
             "rolls": 1,
             "entries": [
                 {
-                    "type": "minecraft:alternatives",
-                    "children": [
+                    "type": "minecraft:item",
+                    "name": "minecraft:map",
+                    "weight": 1,
+                    "functions": [
                         {
-                            "type": "minecraft:item",
-                            "name": "minecraft:map",
-                            "weight": 1,
-                            "functions": [
-                                {
-                                    "function": "minecraft:exploration_map",
-                                    "destination": "subjects_of_ymir:on_founding_tree_explorer_maps",
-                                    "decoration": "target_point",
-                                    "zoom": 3,
-                                    "search_radius": 450,
-                                    "skip_existing_chunks": true
-                                },
-                                {
-                                    "function": "minecraft:set_name",
-                                    "name": {
-                                        "translate": "filled_map.founding_tree"
-                                    }
-                                }
-                            ],
-                            "conditions": [
-                                {
-                                    "condition": "minecraft:entity_properties",
-                                    "entity": "this",
-                                    "predicate": {
-                                        "effects": {
-                                            "minecraft:luck": {}
-                                        }
-                                    }
-                                }
-                            ]
+                            "function": "minecraft:exploration_map",
+                            "destination": "subjects_of_ymir:on_founding_tree_explorer_maps",
+                            "decoration": "target_point",
+                            "zoom": 4,
+                            "search_radius": 450,
+                            "skip_existing_chunks": true
                         },
                         {
-                            "type": "minecraft:group",
-                            "children": [
-                                {
-                                    "type": "minecraft:item",
-                                    "name": "minecraft:map",
-                                    "weight": 1,
-                                    "functions": [
-                                        {
-                                            "function": "minecraft:exploration_map",
-                                            "destination": "subjects_of_ymir:on_founding_tree_explorer_maps",
-                                            "decoration": "target_point",
-                                            "zoom": 3,
-                                            "search_radius": 450,
-                                            "skip_existing_chunks": true
-                                        },
-                                        {
-                                            "function": "minecraft:set_name",
-                                            "name": {
-                                                "translate": "filled_map.founding_tree"
-                                            }
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "minecraft:item",
-                                    "name": "minecraft:map",
-                                    "weight": 3,
-                                    "functions": [
-                                        {
-                                            "function": "minecraft:exploration_map",
-                                            "destination": "subjects_of_ymir:on_eldian_village_explorer_maps",
-                                            "decoration": "target_x",
-                                            "zoom": 3,
-                                            "search_radius": 200,
-                                            "skip_existing_chunks": true
-                                        },
-                                        {
-                                            "function": "minecraft:set_name",
-                                            "name": {
-                                                "translate": "filled_map.eldian_village"
-                                            }
-                                        }
-                                    ]
-                                }
-                            ]
+                            "function": "minecraft:set_name",
+                            "name": {
+                                "translate": "filled_map.subjects_of_ymir.founding_tree"
+                            }
                         }
                     ]
                 }

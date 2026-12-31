@@ -1,0 +1,63 @@
+{
+  "type": "palladium:compound",
+  "layers": [
+    {
+      "type": "geckolib:default",
+      "model": {
+        "base": "#NAMESPACE:geo/titan/#TITAN/#VAR/skin.geo.json",
+        "variables": {
+          "NAMESPACE": {
+            "type": "subjects_of_ymir:titan_namespace"
+          },
+          "TITAN": {
+            "type": "subjects_of_ymir:titan_id"
+          },
+          "VAR": {
+            "type": "subjects_of_ymir:titan_variant"
+          }
+        }
+      },
+      "texture": {
+        "base": "subjects_of_ymir:textures/models/titan/attack/berserk_veins.png",
+        "variables": {
+          "PROGRESS": {
+            "type": "subjects_of_ymir:titan_progress",
+            "subtract": 26,
+            "min": 0,
+            "max": 20
+          },
+          "CORPSE": {
+            "type": "palladium:condition",
+            "conditions": {
+              "type": "subjects_of_ymir:is_corpse"
+            },
+            "true_value": "corpse_hole",
+            "false_value": "no_hole"
+          },
+          "DECAY": {
+            "type": "subjects_of_ymir:titan_decay",
+            "subtract": 720,
+            "min": 0,
+            "max": 255
+          }
+        },
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "subjects_of_ymir:textures/models/alpha_masks/shift/#PROGRESS.png"
+          },
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "subjects_of_ymir:textures/models/alpha_masks/corpse/#CORPSE.png"
+          },
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "subjects_of_ymir:textures/models/alpha_masks/corpse/decay/128/#DECAY.png"
+          }
+        ],
+        "output": "subjects_of_ymir:textures/models/titans/attack/berserk_veins_#PROGRESS_#CORPSE_#DECAY"
+      },
+      "render_type": "glow"
+    }
+  ]
+}

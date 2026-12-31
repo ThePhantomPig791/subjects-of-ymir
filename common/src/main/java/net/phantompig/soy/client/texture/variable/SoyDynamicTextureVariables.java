@@ -24,5 +24,6 @@ public class SoyDynamicTextureVariables {
         DynamicTextureManager.registerVariable(new UpperArmorVariable.Serializer());
         DynamicTextureManager.registerVariable(new LowerArmorVariable.Serializer());
         DynamicTextureManager.registerVariable(new NapeArmorVariable.Serializer());
+        DynamicTextureManager.registerVariable(new TitanBurnedDecayTextureVariable.Serializer());
     }
 }

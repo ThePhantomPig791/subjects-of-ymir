@@ -1,13 +1,17 @@
 package net.phantompig.soy.power.ability;
 
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.phantompig.soy.entity.TitanCorpseEntity;
+import net.phantompig.soy.particle.SoyParticles;
 import net.phantompig.soy.player.SoyPlayerExtension;
 import net.threetag.palladium.power.IPowerHolder;
 import net.threetag.palladium.power.ability.Ability;
 import net.threetag.palladium.power.ability.AbilityInstance;
+import net.threetag.palladium.util.PlayerUtil;
 import net.threetag.palladium.util.property.IntegerProperty;
 import net.threetag.palladium.util.property.PalladiumProperty;
 import net.threetag.palladium.util.property.PropertyManager;
@@ -28,9 +32,20 @@ public class BerserkAbility extends Ability {
     }
 
     @Override
+    public void firstTick(LivingEntity entity, AbilityInstance entry, IPowerHolder holder, boolean enabled) {
+        if (enabled && entry.getProperty(TIMER) == -1) entry.setUniqueProperty(TIMER, entry.getProperty(MAX_TIME));
+    }
+
+    @Override
     public void tick(LivingEntity entity, AbilityInstance entry, IPowerHolder holder, boolean enabled) {
-        if (enabled && entity instanceof SoyPlayerExtension ext && ext.soy$getTitanInstance().titan != null) {
+        if (entity instanceof TitanCorpseEntity && entry.getProperty(TIMER) >= 0 && entry.getProperty(TIMER) != entry.getProperty(MAX_TIME) + 1) {
+            entry.setUniqueProperty(TIMER, entry.getProperty(MAX_TIME) + 1);
+        }
+        if (entity instanceof SoyPlayerExtension ext && ext.soy$getTitanInstance().titan != null) {
             int timer = entry.getProperty(TIMER);
+            if (timer == -1) {
+                return;
+            }
             final int maxTimer = entry.getProperty(MAX_TIME);
             if (timer == maxTimer) { // first tick
                 entity.addEffect(new MobEffectInstance(
@@ -77,6 +92,18 @@ public class BerserkAbility extends Ability {
                         true,
                         Level.ExplosionInteraction.BLOCK
                 );
+                PlayerUtil.spawnParticleForAll(
+                        entity.level(),
+                        64,
+                        (ParticleOptions) SoyParticles.LARGE_STEAM.get(),
+                        false,
+                        entity.getX() + 4,
+                        entity.getY() + 8,
+                        entity.getZ() + 4,
+                        3, 6, 3,
+                        0.4f,
+                        20
+                );
                 entry.setUniqueProperty(TIMER, timer - 1);
             } else if (timer == 0) { // last tick
                 entity.level().explode(
@@ -84,12 +111,11 @@ public class BerserkAbility extends Ability {
                         entity.getX(),
                         entity.getY() + entity.getEyeHeight() * 0.5f,
                         entity.getZ(),
-                        8,
+                        6,
                         true,
                         Level.ExplosionInteraction.BLOCK
                 );
-                ext.soy$getTitanInstance().titan.unshiftWithAdverseEffects(entity, false, false);
-                entry.setUniqueProperty(TIMER, -1);
+                ext.soy$getTitanInstance().titan.unshiftWithAdverseEffects(entity); // corpse is spawned with TIMER = 0
             } else if (timer > 0) { // every tick
                 entry.setUniqueProperty(TIMER, timer - 1);
                 ext.soy$getTitanInstance().exhaustSafe(1);
@@ -99,6 +125,6 @@ public class BerserkAbility extends Ability {
 
     @Override
     public void lastTick(LivingEntity entity, AbilityInstance entry, IPowerHolder holder, boolean enabled) {
-        entry.setUniqueProperty(TIMER, -1);
+        if (!enabled) entry.setUniqueProperty(TIMER, -1);
     }
 }

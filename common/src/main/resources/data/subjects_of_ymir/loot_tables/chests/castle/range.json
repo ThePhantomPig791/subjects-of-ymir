@@ -163,6 +163,37 @@
 					]
 				}
 			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:map",
+					"functions": [
+						{
+							"function": "minecraft:exploration_map",
+							"destination": "subjects_of_ymir:on_small_castle_explorer_maps",
+							"decoration": "target_x",
+							"zoom": 2,
+							"search_radius": 50,
+							"skip_existing_chunks": true
+						},
+						{
+							"function": "minecraft:set_name",
+							"name": {
+								"translate": "filled_map.subjects_of_ymir.small_castle"
+							}
+						}
+					],
+					"conditions": [
+						{
+							"condition": "minecraft:random_chance",
+							"chance": 0.1
+						}
+					]
+				}
+			]
 		}
 	]
 }
