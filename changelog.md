@@ -8,15 +8,17 @@ Beta
 - Rebuilt the basement in Eldian Villages
 - Added the Ymir Pathway block, an invisible block found only in the Founding Tree, which replaces the "digging for spine in a puddle" titan obtainment method
 - Added the Blessing of Ymir status effect, obtained from the Ymir Pathway block, that grants a Titan and prevents stamina from draining while active
-- Added iron / bamboo decor to Eldian Villages
+- Added Iron Bamboo decor to Eldian Villages
 - Added red, green, and blue cartridges to the SOY creative mode tab
 - Made closed cloaks prevent the player's name tag from rendering
 - Updated Flare Gun texture
 - Updated Packed Iron Bamboo texture
+- Updated Titan Corpse decaying visuals and the Attack Titan's Berserk ability visuals
+- Added Survey Corps Explorer Maps to lead to Castles / Small Castles
 - Added a Hardened Collision sound, which replaces the vanilla sound motley when two crystal / hard metal materials collide
 - Added a few missing Russian lang entries
 - Added some items to vanilla creative mode tabs
-- Fixed the ClientCombatSystem having a reference to a removed LocalPlayer
+- Fixed the ClientCombatSystem having a reference to a removed LocalPlayer by just making it not cache a LocalPlayer at all
 
 TODO:
 - Change what happens when a titan runs out of health
@@ -24,6 +26,8 @@ TODO:
 - Investigate music disc maybe stopping after a minute
 
 - Convert Gas and Spinal Fluid into proper Fluids
+
+- Hold down hook keybinds for hooks, as opposed to toggle
 
 - Advanced uniform
 - Thunderspears
