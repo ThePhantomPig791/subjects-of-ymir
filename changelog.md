@@ -20,6 +20,7 @@ Beta
 - Added a few missing Russian lang entries
 - Added some items to vanilla creative mode tabs
 - Added config option for requiring ODM keybinds to be held down as opposed to toggling to shoot/reel the hooks
+- Added parrying Bullets and ODM Nodes
 - Fixed being able to hold down ODM keybinds to rapidly shoot and reel hooks
 - Fixed the ClientCombatSystem having a reference to a removed LocalPlayer by just making it not cache a LocalPlayer at all
 - Fixed the ServerCombatSystem having an outdated SoyPlayerExtension instance
