@@ -40,11 +40,11 @@ public class SpinalFluidHoldingItem extends DataHoldingItem {
         ItemStack main = player.getMainHandItem(), off = player.getOffhandItem();
         if (player.isCrouching()) {
             if (DataHoldingItem.moveOne(off, main)) {
-                transferSound(player.level(), player.getX(), player.getY(), player.getZ());
+                transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 0.5f);
                 return InteractionResultHolder.success(player.getItemInHand(usedHand));
             }
         } else if (DataHoldingItem.moveAll(off, main)) {
-            transferSound(player.level(), player.getX(), player.getY(), player.getZ());
+            transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 0.5f);
             return InteractionResultHolder.pass(player.getItemInHand(usedHand));
         }
         if (this.drinkable && this.get(stack) > 0) {
@@ -80,9 +80,9 @@ public class SpinalFluidHoldingItem extends DataHoldingItem {
         return false;
     }
 
-    private static void transferSound(Level level, double x, double y, double z) {
-        PlayerUtil.playSoundToAll(level, x, y, z, 16, SoundEvents.HONEY_BLOCK_STEP, SoundSource.PLAYERS, 0.5f, 1.4f);
-        PlayerUtil.playSoundToAll(level, x, y, z, 16, SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.5f, 1.8f);
+    public void transferSound(Level level, double x, double y, double z, float volume) {
+        PlayerUtil.playSoundToAll(level, x, y, z, 16, SoundEvents.HONEY_BLOCK_STEP, SoundSource.PLAYERS, volume, 1.4f);
+        PlayerUtil.playSoundToAll(level, x, y, z, 16, SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, volume, 1.8f);
     }
     private static void injectSound(Level level, double x, double y, double z) {
         PlayerUtil.playSoundToAll(level, x, y, z, 16, SoundEvents.HONEY_BLOCK_STEP, SoundSource.PLAYERS, 0.5f, 2);

@@ -22,17 +22,17 @@ public class GasHoldingItem extends DataHoldingItem {
         ItemStack main = player.getMainHandItem(), off = player.getOffhandItem();
         if (player.isCrouching()) {
             if (DataHoldingItem.moveOne(off, main)) {
-                transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 1.5f);
+                this.transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 0.6f);
                 return InteractionResultHolder.success(player.getItemInHand(usedHand));
             }
         } else if (DataHoldingItem.moveAll(off, main)) {
-            transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 0.6f);
+            this.transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 1.2f);
             return InteractionResultHolder.pass(player.getItemInHand(usedHand));
         }
         return super.use(level, player, usedHand);
     }
 
-    private static void transferSound(Level level, double x, double y, double z, float volume) {
+    public void transferSound(Level level, double x, double y, double z, float volume) {
         PlayerUtil.playSoundToAll(level, x, y, z, 16, SoySounds.GAS_BURST.get(), SoundSource.PLAYERS, volume, 1.8f + (float) (0.1 * Math.random()));
     }
 }

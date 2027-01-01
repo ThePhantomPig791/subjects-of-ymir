@@ -1,7 +1,12 @@
 package net.phantompig.soy.item;
 
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
@@ -11,6 +16,7 @@ public abstract class DataHoldingItem extends Item {
     public final int max;
     public final Color barColor;
     public boolean showBarAtMax, showBarAtZero;
+    public boolean canTransferWithItemOnItem = true;
 
     public DataHoldingItem(Properties properties, String dataTag, int max, Color barColor) {
         super(properties);
@@ -25,6 +31,19 @@ public abstract class DataHoldingItem extends Item {
         ItemStack stack = super.getDefaultInstance();
         set(stack, this.max);
         return stack;
+    }
+
+    public abstract void transferSound(Level level, double x, double y, double z, float volume);
+
+    @Override
+    public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
+        if (this.canTransferWithItemOnItem && other.getItem() instanceof DataHoldingItem otherItem && otherItem.canTransferWithItemOnItem && this.dataTag.equals(otherItem.dataTag)) {
+            if (DataHoldingItem.moveAll(other, stack)) {
+                this.transferSound(player.level(), player.getX(), player.getY(), player.getZ(), 1.2f);
+                return true;
+            }
+        }
+        return false;
     }
 
     public void set(ItemStack stack, int amount) {
