@@ -44,6 +44,8 @@
         "minecraft:campfire",
         "minecraft:soul_campfire",
         "minecraft:bookshelf",
-        "minecraft:cactus"
+        "minecraft:cactus",
+        "minecraft:bamboo",
+        "minecraft:bamboo_sapling"
     ]
 }

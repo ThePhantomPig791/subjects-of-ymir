@@ -33,14 +33,18 @@ public class BladeHandleItem extends ItemStackHoldingItem implements OdmHandleIt
         if (this.getStack(stack).getItem() instanceof BladeItem) {
             float speedSqr = (float) attacker.getDeltaMovement().add(target.getDeltaMovement().reverse()).lengthSqr();
             target.hurt(SoyDamageSources.slice(attacker.level(), attacker), 6 + 10 * speedSqr / (speedSqr + 8));
-            if (Math.random() < 0.02) {
-                this.setStack(stack, Items.IRON_NUGGET.getDefaultInstance());
-                attacker.broadcastBreakEvent(attacker.getItemBySlot(EquipmentSlot.MAINHAND).equals(stack) ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-                PlayerUtil.playSoundToAll(attacker.level(), attacker.getX(), attacker.getY(), attacker.getZ(), 16, SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 2, 1.5f);
-            }
+            this.damageBlade(stack, attacker, 0.02);
             return true;
         }
         return false;
+    }
+
+    public void damageBlade(ItemStack stack, LivingEntity entity, double chance) {
+        if (entity.getRandom().nextDouble() < chance) {
+            this.setStack(stack, Items.IRON_NUGGET.getDefaultInstance());
+            entity.broadcastBreakEvent(entity.getItemBySlot(EquipmentSlot.MAINHAND).equals(stack) ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            PlayerUtil.playSoundToAll(entity.level(), entity.getX(), entity.getY(), entity.getZ(), 16, SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 2, 1.5f);
+        }
     }
 
     @Override

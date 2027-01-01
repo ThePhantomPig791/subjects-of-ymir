@@ -23,6 +23,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.SoyConfig;
 import net.phantompig.soy.block.SoyBlocks;
+import net.phantompig.soy.entity.BulletEntity;
+import net.phantompig.soy.entity.OdmNodeEntity;
 import net.phantompig.soy.entity.SoyDamageSources;
 import net.phantompig.soy.item.BladeHandleItem;
 import net.phantompig.soy.item.BladeItem;
@@ -100,6 +102,7 @@ public class ServerCombatSystem {
     public void attack() {
         setSwingingFists(false);
         setSwingingLegs(false);
+        if (extension.soy$getTitanInstance().entity.isRemoved() && this.player instanceof SoyPlayerExtension ext) extension = ext;
         if (extension.soy$getTitanInstance().titan == null) return;
         final int maxAttackTime = getMaxAttackTime();
         if (attackTimer >= maxAttackTime * 12 / 20f || cooldown > 0 || extension == null || this.player.isSpectator()) {
@@ -167,6 +170,7 @@ public class ServerCombatSystem {
         }
 
         if (SoyProperties.ODM_HOLD_ATTACK.get(this.player) == 5) {
+            Vec3 sweepLocation = this.player.getEyePosition().add(this.player.getLookAngle().scale(2));
             List<Entity> entitiesInRange = getEntitiesInOdmRange();
             entitiesInRange.forEach(e -> {
                 if (e instanceof LivingEntity living) {
@@ -176,10 +180,28 @@ public class ServerCombatSystem {
                     if (offHandItem.getItem() instanceof BladeHandleItem handle) {
                         handle.hurtEnemy(offHandItem, living, this.player);
                     }
+                } else {
+                    boolean hitProjectile = false;
+                    if (
+                            (e instanceof OdmNodeEntity node && !this.player.equals(node.getOwner()))
+                            || (e instanceof BulletEntity bullet && !this.player.equals(bullet.getOwner()))
+                    ) {
+                        if (mainHandItem.getItem() instanceof BladeHandleItem handle) {
+                            hitProjectile = true;
+                            handle.damageBlade(mainHandItem, this.player, 0.8);
+                        } else if (offHandItem.getItem() instanceof BladeHandleItem handle) {
+                            hitProjectile = true;
+                            handle.damageBlade(offHandItem, this.player, 0.8);
+                        }
+                    }
+                    if (hitProjectile) {
+                        PlayerUtil.playSoundToAll(this.player.level(), e.getX(), e.getY(), e.getZ(),  64, SoySounds.HARDENED_COLLISION.get(), SoundSource.PLAYERS, 0.8f, 1.8f);
+                        PlayerUtil.spawnParticleForAll(this.player.level(), 32, ParticleTypes.WAX_OFF, false, sweepLocation.x, sweepLocation.y, sweepLocation.z, 0, 0, 0, 0.05f, 3);
+                        e.discard();
+                    }
                 }
             });
 
-            Vec3 sweepLocation = this.player.getEyePosition().add(this.player.getLookAngle().scale(2));
             PlayerUtil.playSoundToAll(this.player.level(), sweepLocation.x, sweepLocation.y, sweepLocation.z, 32, SoySounds.BLADE_SLASH.get(), SoundSource.PLAYERS, 1, 0.8f + (float) (0.3f * Math.random()));
             PlayerUtil.playSoundToAll(this.player.level(), sweepLocation.x, sweepLocation.y, sweepLocation.z, 32, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.5f, 1.6f);
             PlayerUtil.spawnParticleForAll(this.player.level(), 32, ParticleTypes.SWEEP_ATTACK, false, sweepLocation.x, sweepLocation.y, sweepLocation.z, 0, 0, 0, 0, 1);
@@ -215,7 +237,7 @@ public class ServerCombatSystem {
         AABB box = this.player.getBoundingBox().move(this.player.getLookAngle().scale(2.25)).inflate(1.5, 0.2, 1.5);
         List<Entity> list = this.player.level().getEntities(this.player, box);
         ShapeUtil.outlineBox(this.player.level(), box, new Vector3f(0.4f, 0.6f, 1));
-        list.removeIf(e -> !(e instanceof LivingEntity));
+        list.removeIf(e -> !(e instanceof LivingEntity || e instanceof OdmNodeEntity || e instanceof BulletEntity));
         return list;
     }
 

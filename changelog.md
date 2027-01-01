@@ -1,7 +1,7 @@
 # SOY Changelog
 Beta
 
-0.1.14alpha -> 0.1.15
+0.1.14alpha -> 0.2.0
 
 
 - Added Anti-Personnel Gear Handle, Turbine V3, AP Sheath, AP Shells
@@ -22,15 +22,14 @@ Beta
 - Added config option for requiring ODM keybinds to be held down as opposed to toggling to shoot/reel the hooks
 - Fixed being able to hold down ODM keybinds to rapidly shoot and reel hooks
 - Fixed the ClientCombatSystem having a reference to a removed LocalPlayer by just making it not cache a LocalPlayer at all
+- Fixed the ServerCombatSystem having an outdated SoyPlayerExtension instance
 
 TODO:
-- Change what happens when a titan runs out of health
+- Change what happens when a titan runs out of health (limb dismemberment)
 - Make spinal fluid store titan it came from
 - Investigate music disc maybe stopping after a minute
 
 - Convert Gas and Spinal Fluid into proper Fluids
-
-- Hold down hook keybinds for hooks, as opposed to toggle
 
 - Advanced uniform
 - Thunderspears
