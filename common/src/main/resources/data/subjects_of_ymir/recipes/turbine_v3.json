@@ -1,5 +1,5 @@
 {
-    "type": "minecraft:crafting_shaped",
+    "type": "subjects_of_ymir:crafting_shaped_with_gas_holding_item",
     "category": "equipment",
     "key": {
         "E": {
