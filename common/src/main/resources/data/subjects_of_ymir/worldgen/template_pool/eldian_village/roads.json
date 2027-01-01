@@ -57,7 +57,7 @@
             }
         },
         {
-            "weight": 3,
+            "weight": 5,
             "element": {
                 "element_type": "minecraft:single_pool_element",
                 "location": "subjects_of_ymir:eldian_village/roads/road_special",

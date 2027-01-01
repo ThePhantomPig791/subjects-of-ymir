@@ -3,10 +3,28 @@
     "fallback": "minecraft:empty",
     "elements": [
         {
-            "weight": 3,
+            "weight": 1,
             "element": {
                 "element_type": "minecraft:single_pool_element",
                 "location": "subjects_of_ymir:eldian_village/decor/decor_1",
+                "projection": "terrain_matching",
+                "processors": "minecraft:empty"
+            }
+        },
+        {
+            "weight": 1,
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "subjects_of_ymir:eldian_village/decor/decor_1a",
+                "projection": "terrain_matching",
+                "processors": "minecraft:empty"
+            }
+        },
+        {
+            "weight": 1,
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "subjects_of_ymir:eldian_village/decor/decor_1b",
                 "projection": "terrain_matching",
                 "processors": "minecraft:empty"
             }

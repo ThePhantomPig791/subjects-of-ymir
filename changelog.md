@@ -32,6 +32,8 @@ TODO:
 
 - Convert Gas and Spinal Fluid into proper Fluids
 
+- More lamppost variations / decor for Eldian Villages?
+
 - Advanced uniform
 - Thunderspears
 - Colossal titan

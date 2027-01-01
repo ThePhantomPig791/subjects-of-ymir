@@ -2,6 +2,9 @@
     "replace": false,
     "values": [
         "#subjects_of_ymir:has_eldian_village",
-        "minecraft:snowy_taiga"
+        "minecraft:snowy_taiga",
+        "minecraft:savanna",
+        "minecraft:savanna_plateau",
+        "minecraft:windswept_savanna"
     ]
 }
