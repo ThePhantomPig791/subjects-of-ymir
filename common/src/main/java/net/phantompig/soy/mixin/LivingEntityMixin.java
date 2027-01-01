@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.phantompig.soy.SubjectsOfYmir;
+import net.phantompig.soy.entity.effect.SoyMobEffects;
 import net.phantompig.soy.item.OdmAttachableAddonArmorItem;
 import net.phantompig.soy.player.SoyPlayerExtension;
 import net.phantompig.soy.power.ability.BerserkAbility;
@@ -134,6 +135,7 @@ public abstract class LivingEntityMixin extends Entity {
                 ext.soy$getTitanInstance().setCharge(100);
                 ext.soy$getTitanInstance().setStamina(ext.soy$getTitanInstance().getMaxStamina());
                 ext.soy$getTitanInstance().failsafeCooldown = 6000;
+                this.addEffect(new MobEffectInstance(SoyMobEffects.BLESSING_OF_YMIR.get(), 80, 0, true, true));
                 this.setHealth(16);
                 cir.setReturnValue(true);
             }

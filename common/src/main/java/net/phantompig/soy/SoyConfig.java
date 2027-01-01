@@ -112,8 +112,8 @@ public class SoyConfig {
             builder.comment("The keycode for shooting the left ODM hook. If the keycode conflicts with a keybind (from the Controls menu), that keybind will be cancelled");
             LEFT_HOOK_KEYCODE = builder.defineInRange("client.odm.leftHookKeycode", 81, 0, 127);
 
-            builder.comment("If true, ODM hooks will be shot when you press the key and retracted when you release it. Otherwise, you will need to press the key twice to first shoot the hook and then retract it");
-            REQUIRE_HOLDING_ODM_HOOKS = builder.define("client.odm.requireHoldingOdmHooks", false);
+            builder.comment("If true, ODM hooks will be shot when you press the key down and retracted when you release it. Otherwise, you will need to press the key twice to first shoot the hook and then retract it");
+            REQUIRE_HOLDING_ODM_HOOKS = builder.define("client.odm.requireHoldingOdmHooks", true);
 
             builder.comment("Determines the screen tilt intensity when using ODM gear");
             ODM_SCREEN_TILT_STRENGTH = builder.defineInRange("client.screenTiltStrength", 1d, 0, 1);
