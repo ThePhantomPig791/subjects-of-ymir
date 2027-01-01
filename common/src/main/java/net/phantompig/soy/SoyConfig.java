@@ -101,16 +101,19 @@ public class SoyConfig {
     public static class Client {
         public static ForgeConfigSpec.IntValue RIGHT_HOOK_KEYCODE, LEFT_HOOK_KEYCODE;
         public static ForgeConfigSpec.DoubleValue ODM_SCREEN_TILT_STRENGTH, SPARK_PARTICLE_SCALE;
-        public static ForgeConfigSpec.BooleanValue WORLD_TINT, ODM_ANIMATIONS, SHIFTING_SPHERE, OVERRIDE_SPHERE_COLOR, GRAB_CROUCH_OFFSET_FIX;
+        public static ForgeConfigSpec.BooleanValue WORLD_TINT, ODM_ANIMATIONS, SHIFTING_SPHERE, OVERRIDE_SPHERE_COLOR, GRAB_CROUCH_OFFSET_FIX, REQUIRE_HOLDING_ODM_HOOKS;
 
         public static ForgeConfigSpec generateConfig() {
             ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
             builder.comment("The keycode for shooting the right ODM hook. If the keycode conflicts with a keybind (from the Controls menu), that keybind will be cancelled");
-            RIGHT_HOOK_KEYCODE = builder.defineInRange("client.keycodes.rightHookKeycode", 69, 0, 127);
+            RIGHT_HOOK_KEYCODE = builder.defineInRange("client.odm.rightHookKeycode", 69, 0, 127);
 
             builder.comment("The keycode for shooting the left ODM hook. If the keycode conflicts with a keybind (from the Controls menu), that keybind will be cancelled");
-            LEFT_HOOK_KEYCODE = builder.defineInRange("client.keycodes.leftHookKeycode", 81, 0, 127);
+            LEFT_HOOK_KEYCODE = builder.defineInRange("client.odm.leftHookKeycode", 81, 0, 127);
+
+            builder.comment("If true, ODM hooks will be shot when you press the key and retracted when you release it. Otherwise, you will need to press the key twice to first shoot the hook and then retract it");
+            REQUIRE_HOLDING_ODM_HOOKS = builder.define("client.odm.requireHoldingOdmHooks", false);
 
             builder.comment("Determines the screen tilt intensity when using ODM gear");
             ODM_SCREEN_TILT_STRENGTH = builder.defineInRange("client.screenTiltStrength", 1d, 0, 1);
@@ -168,6 +171,10 @@ public class SoyConfig {
 
         public static boolean grabCrouchOffsetFix() {
             return GRAB_CROUCH_OFFSET_FIX.get();
+        }
+
+        public static boolean requireHoldingOdmHooks() {
+            return REQUIRE_HOLDING_ODM_HOOKS.get();
         }
     }
 }

@@ -13,11 +13,14 @@ Beta
 - Made closed cloaks prevent the player's name tag from rendering
 - Updated Flare Gun texture
 - Updated Packed Iron Bamboo texture
-- Updated Titan Corpse decaying visuals and the Attack Titan's Berserk ability visuals
+- Updated Titan Corpse decaying visuals
+- Updated Attack Titan's Berserk ability
 - Added Survey Corps Explorer Maps to lead to Castles / Small Castles
 - Added a Hardened Collision sound, which replaces the vanilla sound motley when two crystal / hard metal materials collide
 - Added a few missing Russian lang entries
 - Added some items to vanilla creative mode tabs
+- Added config option for requiring ODM keybinds to be held down as opposed to toggling to shoot/reel the hooks
+- Fixed being able to hold down ODM keybinds to rapidly shoot and reel hooks
 - Fixed the ClientCombatSystem having a reference to a removed LocalPlayer by just making it not cache a LocalPlayer at all
 
 TODO:
