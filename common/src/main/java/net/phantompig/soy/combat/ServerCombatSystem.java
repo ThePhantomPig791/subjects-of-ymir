@@ -186,10 +186,10 @@ public class ServerCombatSystem {
                             (e instanceof OdmNodeEntity node && !this.player.equals(node.getOwner()))
                             || (e instanceof BulletEntity bullet && !this.player.equals(bullet.getOwner()))
                     ) {
-                        if (mainHandItem.getItem() instanceof BladeHandleItem handle) {
+                        if (mainHandItem.getItem() instanceof BladeHandleItem handle && handle.getStack(mainHandItem).getItem() instanceof BladeItem) {
                             hitProjectile = true;
                             handle.damageBlade(mainHandItem, this.player, 0.8);
-                        } else if (offHandItem.getItem() instanceof BladeHandleItem handle) {
+                        } else if (offHandItem.getItem() instanceof BladeHandleItem handle && handle.getStack(offHandItem).getItem() instanceof BladeItem) {
                             hitProjectile = true;
                             handle.damageBlade(offHandItem, this.player, 0.8);
                         }

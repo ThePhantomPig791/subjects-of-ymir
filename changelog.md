@@ -11,6 +11,7 @@ Beta
 - Added Iron Bamboo decor to Eldian Villages
 - Added red, green, and blue cartridges to the SOY creative mode tab
 - Made closed cloaks prevent the player's name tag from rendering
+- Made gas and spinal fluid holding items able to transfer with item-on-item
 - Updated Flare Gun texture
 - Updated Packed Iron Bamboo texture
 - Updated Titan Corpse decaying visuals
@@ -20,10 +21,12 @@ Beta
 - Added a few missing Russian lang entries
 - Added some items to vanilla creative mode tabs
 - Added config option for requiring ODM keybinds to be held down as opposed to toggling to shoot/reel the hooks
-- Added parrying Bullets and ODM Nodes
+- Added parrying Bullets and ODM Nodes using Blade Handles
 - Fixed being able to hold down ODM keybinds to rapidly shoot and reel hooks
 - Fixed the ClientCombatSystem having a reference to a removed LocalPlayer by just making it not cache a LocalPlayer at all
 - Fixed the ServerCombatSystem having an outdated SoyPlayerExtension instance
+- Fixed turbine recipes not conserving gas from ingredients
+- Various smaller tweaks, fixes, and improvements
 
 TODO:
 - Change what happens when a titan runs out of health (limb dismemberment)
