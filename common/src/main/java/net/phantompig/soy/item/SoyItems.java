@@ -155,11 +155,11 @@ public class SoyItems {
             entries.add(SPINE.get());
             entries.add(RIBCAGE.get());
             entries.add(BROKEN_SPINE.get());
+            entries.add(COMPRESSION_TABLE.get());
             entries.add(HARDENING_BLOCK.get());
             entries.add(RAW_ICEBURST.get());
             entries.add(ICEBURST_ORE.get());
             entries.add(DEEPSLATE_ICEBURST_ORE.get());
-            entries.add(COMPRESSION_TABLE.get());
             entries.add(RAW_ULTRAHARD_STEEL.get());
             entries.add(ULTRAHARD_STEEL_INGOT.get());
             entries.add(IRON_BAMBOO.get());
