@@ -159,6 +159,7 @@ public class SoyItems {
             entries.add(RAW_ICEBURST.get());
             entries.add(ICEBURST_ORE.get());
             entries.add(DEEPSLATE_ICEBURST_ORE.get());
+            entries.add(COMPRESSION_TABLE.get());
             entries.add(RAW_ULTRAHARD_STEEL.get());
             entries.add(ULTRAHARD_STEEL_INGOT.get());
             entries.add(IRON_BAMBOO.get());
@@ -166,14 +167,14 @@ public class SoyItems {
             entries.add(PACKED_IRON_BAMBOO.get());
             entries.add(IRON_BAMBOO_SWORD.get());
             entries.add(IRON_BAMBOO_DAGGER.get());
-            entries.add(BLADE.get());
             entries.add(IRON_BAMBOO_RING.get());
-            entries.add(COMPRESSION_TABLE.get());
+            entries.add(BLADE_HANDLE.get());
+            entries.add(BLADE.get());
+            entries.add(APG_HANDLE.get());
+            entries.add(AP_SHELL.get());
+            entries.add(ICEBURST_ENGINE.get());
             entries.add(GAS_CANISTER.get());
             entries.add(GAS_CANISTER.get().getDefaultInstance());
-            entries.add(ICEBURST_ENGINE.get());
-            entries.add(BLADE_HANDLE.get());
-            entries.add(APG_HANDLE.get());
             OdmComponents.initCreativeMenu(entries);
             for (RegistrySupplier<Item> s : UNIFORMS.values()) {
                 entries.add(s.get());
@@ -187,7 +188,6 @@ public class SoyItems {
                     entries.add(cartridge);
                 }
             }
-            entries.add(AP_SHELL.get());
             entries.add(MUSIC_DISC_YOUSEEBIGGIRL.get());
             entries.add(MUSIC_DISC_SPLINTER_WOLF.get());
             entries.add(MUSIC_DISC_TKT.get());
@@ -203,6 +203,9 @@ public class SoyItems {
         });
         CreativeModeTabRegistry.addToTab(net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS, entries -> {
             entries.addAfter(Items.AMETHYST_BLOCK, HARDENING_BLOCK.get());
+        });
+        CreativeModeTabRegistry.addToTab(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS, entries -> {
+            entries.addAfter(Items.AMETHYST_BLOCK, COMPRESSION_TABLE.get());
         });
         CreativeModeTabRegistry.addToTab(net.minecraft.world.item.CreativeModeTabs.COMBAT, entries -> {
             for (RegistrySupplier<Item> s : UNIFORMS.values()) {
